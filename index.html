@@ -2330,6 +2330,23 @@
         }
       });
 
+      document.getElementById("favorites-container").addEventListener("click", e => {
+        const btn = e.target.closest("[data-toggle-id]");
+        if (!btn) return;
+        const id = btn.dataset.toggleId;
+        const card = btn.closest(".song-item");
+        if (!card) return;
+        if (card.classList.contains("open")) {
+          card.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+          openIds.delete(id);
+        } else {
+          card.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          openIds.add(id);
+        }
+      });
+
       document.getElementById("alpha-bar").addEventListener("click", e => {
         const a = e.target.closest("a.alpha-link");
         if (!a || a.classList.contains("disabled")) return;
