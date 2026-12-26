@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Единый интерактивный каталог и страница официальных релизов канала «Музыкальная шкатулка» — проект ANAГКН">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+  <title>Музыкальная шкатулка — оглавление и релизы</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-elevated: #fffdf8;
+      --bg-soft: #efe7d8;
+      --bg-header: rgba(246, 241, 231, 0.90);
+      --text: #221b16;
+      --text-muted: #6c5d50;
+      --text-soft: #8d7c6d;
+      --border: #dfd3bf;
+      --border-strong: #c9b89c;
+      --accent: #8f3b2e;
+      --accent-hover: #732c21;
+      --accent-soft: rgba(143, 59, 46, 0.10);
+      --gold: #a57724;
+      --gold-soft: rgba(165, 119, 36, 0.13);
+      --max-blue: #2563eb;
+      --max-soft: rgba(37, 99, 235, 0.10);
+      --ok: #2f6d4c;
+      --ok-soft: rgba(47, 109, 76, 0.12);
+      --shadow-sm: 0 1px 2px rgba(34, 27, 22, 0.05);
+      --shadow-md: 0 8px 28px rgba(34, 27, 22, 0.08);
+      --vinyl-1: #1f1a17;
+      --vinyl-2: #2d2520;
+      --vinyl-label: #8f3b2e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #14110f;
+      --bg-elevated: #1e1916;
+      --bg-soft: #28211d;
+      --bg-header: rgba(20, 17, 15, 0.90);
+      --text: #f1e9dc;
+      --text-muted: #b8a898;
+      --text-soft: #8d7f71;
+      --border: #332a24;
+      --border-strong: #4a3d34;
+      --accent: #d47a66;
+      --accent-hover: #e28d7a;
+      --accent-soft: rgba(212, 122, 102, 0.15);
+      --gold: #d9a84c;
+      --gold-soft: rgba(217, 168, 76, 0.15);
+      --max-blue: #60a5fa;
+      --max-soft: rgba(96, 165, 250, 0.14);
+      --ok: #68c191;
+      --ok-soft: rgba(104, 193, 145, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.42);
+      --vinyl-1: #0b0908;
+      --vinyl-2: #221c18;
+      --vinyl-label: #a94737;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1200px 420px at 85% -80px, var(--gold-soft), transparent 65%),
+        radial-gradient(900px 360px at 5% -40px, var(--accent-soft), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      margin-right: auto;
+      min-width: 0;
+    }
+
+    .brand-disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at 50% 50%, var(--bg-elevated) 0 11%, var(--vinyl-label) 12% 33%, var(--vinyl-2) 34% 37%, var(--vinyl-1) 38% 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+
+    .nav-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab .tab-count {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .nav-tab.active.releases-tab .tab-count {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* Main container */
+    main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 26px 18px 54px;
+      flex: 1;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.22s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6px 0 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 60ch;
+      font-size: 0.96rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      min-width: 84px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .stat-pill span {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .stat-pill.gold strong { color: var(--gold); }
+
+    /* Channel CTA bar */
+    .channel-bar {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .channel-bar.visible { display: flex; }
+
+    /* Controls panel */
+    .controls {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: none;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .search-clear:hover { color: var(--text); background: var(--bg-soft); }
+    .search-clear.visible { display: inline-flex; }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .sort-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sort-btn:hover { color: var(--text); }
+    .sort-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-soft); border-color: var(--border-strong); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+
+    .btn-max {
+      background: var(--max-soft);
+      border-color: color-mix(in srgb, var(--max-blue) 28%, transparent);
+      color: var(--max-blue);
+    }
+    .btn-max:hover {
+      background: var(--max-blue);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: transparent;
+      color: var(--gold);
+    }
+    .btn-gold:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-sm { padding: 5px 11px; font-size: 0.79rem; }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active {
+      background: var(--text);
+      color: var(--bg-elevated);
+      border-color: var(--text);
+    }
+
+    .chip.chip-release.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Sticky Alphabet Bar */
+    .alpha-bar {
+      position: sticky;
+      top: 61px;
+      z-index: 25;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 7px 9px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .alpha-bar.hidden { display: none; }
+
+    .alpha-link {
+      flex: 0 0 auto;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .alpha-link:hover:not(.disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .alpha-link.disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Catalog Groups & Rows */
+    .results-meta {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin: 0 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .letter-group {
+      margin-bottom: 24px;
+      scroll-margin-top: 120px;
+    }
+
+    .letter-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 8px;
+      padding: 0 4px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .letter-heading h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .letter-heading span {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .song-list {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .song-item {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.14s ease;
+    }
+    .song-item:last-child { border-bottom: none; }
+    .song-item:hover { background: color-mix(in srgb, var(--bg-soft) 45%, transparent); }
+
+    .song-main {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .song-info {
+      min-width: 210px;
+      flex: 1;
+    }
+
+    .song-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .song-title {
+      font-weight: 650;
+      font-size: 0.99rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.song-title:hover { color: var(--accent); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-release {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+    }
+
+    .badge-collection {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .badge-new {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 25%, transparent);
+    }
+
+    .song-note {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .song-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .soon-label {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .toggle-versions {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .toggle-versions:hover { border-color: var(--border-strong); color: var(--text); }
+    .toggle-versions .caret { display: inline-block; transition: transform 0.18s ease; }
+    .song-item.open .toggle-versions .caret { transform: rotate(180deg); }
+
+    .versions-drawer {
+      display: none;
+      padding: 0 16px 14px;
+    }
+    .song-item.open .versions-drawer { display: block; }
+
+    /* Favorites / Hearts */
+    .fav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .fav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .fav-btn.is-fav {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ver-pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .ver-pill-wrap .ver-pill {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+    }
+    .ver-fav-btn {
+      border: none;
+      border-left: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      padding: 4px 7px;
+      font-size: 0.82rem;
+      line-height: 1;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+    .ver-fav-btn:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ver-fav-btn.is-fav {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .fav-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fav-list-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-tab.active.fav-tab .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .versions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      font-weight: 550;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+    a.ver-pill {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    a.ver-pill:hover {
+      background: var(--max-soft);
+      border-color: var(--max-blue);
+      color: var(--max-blue);
+    }
+
+    .ver-pill.v-release {
+      background: var(--gold-soft);
+      border-color: color-mix(in srgb, var(--gold) 32%, transparent);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .ver-pill.v-audio {
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 25%, transparent);
+      color: var(--ok);
+    }
+    .ver-pill.v-text {
+      background: var(--bg-soft);
+    }
+    .ver-pill.v-reflected, .ver-pill.v-hybrid {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* Releases View */
+    .releases-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 26px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .releases-hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .releases-hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.1;
+    }
+
+    .releases-hero p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .hero-vinyl {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at 50% 50%, var(--bg-elevated) 0 8%, var(--vinyl-label) 9% 29%, var(--bg-elevated) 30% 31%, var(--vinyl-2) 32% 33%, var(--vinyl-1) 34% 48%, #342b25 49% 50%, var(--vinyl-1) 51% 66%, #2f2621 67% 68%, var(--vinyl-1) 69% 100%);
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+
+    .releases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .release-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .release-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+    }
+
+    .release-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .release-disc {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at 50% 50%, var(--bg-elevated) 0 10%, var(--vinyl-label) 11% 33%, var(--vinyl-2) 34% 38%, var(--vinyl-1) 39% 100%);
+      border: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .release-num {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-elevated);
+    }
+
+    .release-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 4px 0 0;
+    }
+
+    .release-meta {
+      font-size: 0.81rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .release-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .back-bar {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Author Link Editor View (#edit) */
+    .editor-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .editor-card h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+    }
+
+    .editor-card p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editor-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .editor-row.has-link {
+      border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+    }
+    .editor-row.is-release-row {
+      border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
+    }
+    .editor-title-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .editor-title-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .editor-rel-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .editor-rel-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .editor-rel-btn.active {
+      background: var(--gold-soft);
+      border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+      color: var(--gold);
+    }
+    .editor-del-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .editor-del-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .editor-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .editor-row input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.83rem;
+      outline: none;
+    }
+    .editor-row input:focus { border-color: var(--max-blue); }
+
+    .editor-versions-toggle {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+    .editor-versions-grid {
+      grid-column: 1 / -1;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .editor-row.versions-open .editor-versions-grid { display: grid; }
+    .editor-ver-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+    .editor-ver-item.has-ver-link {
+      border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+    }
+    .editor-ver-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .editor-ver-item input {
+      border: none !important;
+      background: transparent !important;
+      padding: 3px 4px !important;
+      font-size: 0.78rem !important;
+      min-width: 0;
+      flex: 1;
+    }
+    .editor-ver-del {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 3px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .editor-ver-del:hover { color: var(--accent); }
+    .editor-add-ver {
+      grid-column: 1 / -1;
+      display: none;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px dotted var(--border);
+    }
+    .editor-row.versions-open .editor-add-ver { display: flex; }
+    .editor-add-ver input,
+    .editor-add-ver select {
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .editor-add-ver input[data-new-ver-label] { width: 155px; }
+    .editor-add-ver input[data-new-ver-url] { flex: 1; min-width: 180px; }
+
+    .add-song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .add-song-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .add-song-versions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .add-ver-row {
+      display: grid;
+      grid-template-columns: 165px 140px 1fr auto;
+      gap: 7px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+    }
+    .add-ver-row input, .add-ver-row select {
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .add-song-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .add-ver-row { grid-template-columns: 1fr 1fr; }
+      .add-ver-row input[data-add-ver-url] { grid-column: 1 / -1; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg-elevated);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .scroll-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      z-index: 35;
+    }
+    .scroll-top.visible { display: inline-flex; }
+
+    @media (max-width: 720px) {
+      .header-inner { padding: 10px 14px; }
+      .nav-tabs { order: 3; width: 100%; justify-content: center; }
+      .nav-tab { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.83rem; }
+      .alpha-bar { top: 108px; }
+      .letter-group { scroll-margin-top: 168px; }
+      .editor-row { grid-template-columns: 1fr; }
+      .editor-inputs { grid-template-columns: 1fr; }
+      .hero-vinyl { width: 84px; height: 84px; }
+      .releases-hero { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#catalog" aria-label="На главную каталога">
+        <span class="brand-disc" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Музыкальная шкатулка</span>
+          <span class="brand-sub">ANAГКН · Оглавление</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Разделы сайта">
+        <a class="nav-tab active" id="tab-catalog" href="#catalog">
+          Каталог <span class="tab-count" id="nav-count-all">80</span>
+        </a>
+        <a class="nav-tab releases-tab" id="tab-releases" href="#releases">
+          Релизы <span class="tab-count" id="nav-count-releases">13</span>
+        </a>
+        <a class="nav-tab fav-tab" id="tab-favorites" href="#favorites">
+          ♥ Любимое <span class="tab-count" id="nav-count-fav">0</span>
+        </a>
+      </nav>
+
+      <button class="theme-btn" id="theme-toggle" type="button" title="Переключить тему" aria-label="Переключить светлую и тёмную тему">
+        ☾
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== CATALOG VIEW ===================== -->
+    <section class="view active" id="view-catalog" aria-label="Единый каталог песен">
+      <div class="hero">
+        <div>
+          <h1>Единый каталог</h1>
+          <p>Все песни, авторские записи, ИИ-аранжировки и официальные релизы в одном месте. Ищите по названию, переключайте сортировку (А–Я или сначала новые) и открывайте ссылки на МАКС.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong id="stat-total">80</strong>
+            <span>записей</span>
+          </div>
+          <div class="stat-pill gold">
+            <strong id="stat-releases">13</strong>
+            <span>релизов</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="stat-linked">0/80</strong>
+            <span>ссылок МАКС</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="channel-bar" id="channel-bar">
+        <div>
+          <strong style="font-family:var(--font-serif);">Канал «Музыкальная шкатулка» в МАКС</strong>
+          <div style="font-size:0.83rem;color:var(--text-muted);" id="channel-subtitle">Свежие публикации, черновики и официальные релизы.</div>
+        </div>
+        <a class="btn btn-max" id="channel-link" href="#" target="_blank" rel="noopener">Открыть канал МАКС ↗</a>
+      </div>
+
+      <div class="controls">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input class="search-input" id="search-input" type="search" placeholder="Поиск по названию песни или версии (например: Октябрь, Suno, 1991)…" autocomplete="off">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Очистить поиск">×</button>
+          </div>
+          <div class="sort-wrap" role="group" aria-label="Сортировка списка">
+            <button class="sort-btn active" id="sort-alpha" data-sort="alpha" type="button">А–Я</button>
+            <button class="sort-btn" id="sort-newest" data-sort="newest" type="button">Сначала новые</button>
+          </div>
+          <button class="btn" id="toggle-all-versions" type="button">Развернуть версии</button>
+          <a class="btn btn-gold" href="#releases">Страница «РЕЛИЗЫ» →</a>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="chip active" data-filter="all" type="button">Все</button>
+          <button class="chip chip-release" data-filter="release" type="button">★ Релизы</button>
+          <button class="chip" data-filter="linked" type="button">Со ссылкой МАКС</button>
+          <button class="chip" data-filter="versions" type="button">С версиями</button>
+          <button class="chip" data-filter="collection" type="button">Сборники</button>
+          <button class="chip" data-filter="favorites" type="button">♥ Любимое</button>
+        </div>
+      </div>
+
+      <nav class="alpha-bar" id="alpha-bar" aria-label="Алфавитный указатель"></nav>
+
+      <div class="results-meta">
+        <span id="results-count">Показано: 80 из 80</span>
+        <span id="draft-indicator" style="display:none;color:var(--gold);font-weight:600;">Показан локальный черновик ссылок из браузера</span>
+      </div>
+
+      <div id="catalog-container"></div>
+    </section>
+
+    <!-- ===================== RELEASES VIEW ===================== -->
+    <section class="view" id="view-releases" aria-label="Страница официальных релизов">
+      <div class="releases-hero">
+        <div>
+          <div class="releases-hero-kicker">ANAГКН · Официальные релизы</div>
+          <h1>РЕЛИЗЫ</h1>
+          <p>Отдельная витрина изданных композиций канала «Музыкальная шкатулка». Прямая ссылка: <code style="font-size:0.86em;">#releases</code>.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <a class="btn" href="#catalog">← Ко всему каталогу</a>
+            <button class="btn btn-gold" id="copy-releases-link" type="button">Скопировать ссылку на РЕЛИЗЫ</button>
+          </div>
+        </div>
+        <div class="hero-vinyl" aria-hidden="true"></div>
+      </div>
+
+      <div class="releases-grid" id="releases-grid"></div>
+
+      <div class="back-bar">
+        <span style="font-size:0.84rem;color:var(--text-soft);" id="releases-footer-note">Всего официальных релизов: 13</span>
+        <a class="btn btn-primary" href="#catalog">Смотреть все позиции каталога</a>
+      </div>
+    </section>
+
+    <!-- ===================== FAVORITES VIEW (#favorites) ===================== -->
+    <section class="view" id="view-favorites" aria-label="Раздел Любимое">
+      <div class="releases-hero">
+        <div>
+          <div class="releases-hero-kicker" style="color:var(--accent);">Личная коллекция</div>
+          <h1>Любимое</h1>
+          <p>Отмечайте сердечком ♥ понравившиеся песни и конкретные варианты (например, <code>Suno2</code> или <code>ОтраженIA_1</code>). Выбор сохраняется в вашем браузере.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <a class="btn" href="#catalog">← Ко всему каталогу</a>
+            <button class="btn" id="clear-favorites-btn" type="button">Очистить любимое</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="favorites-container"></div>
+    </section>
+
+    <!-- ===================== AUTHOR LINK EDITOR (#edit) ===================== -->
+    <section class="view" id="view-edit" aria-label="Редактор ссылок МАКС для автора">
+      <div class="editor-card">
+        <h2>Редактор ссылок МАКС (для автора)</h2>
+        <p>Вставляйте ссылки на посты в канале МАКС — изменения сохраняются в черновик браузера. Затем нажмите <strong>«Скачать готовый index.html»</strong>.</p>
+
+        <div class="editor-grid">
+          <div class="field">
+            <label for="cfg-channel-url">Ссылка на сам канал МАКС</label>
+            <input id="cfg-channel-url" type="url" placeholder="https://max.ru/...">
+          </div>
+          <div class="field">
+            <label for="cfg-channel-note">Подпись под названием канала</label>
+            <input id="cfg-channel-note" type="text" placeholder="Свежие публикации, черновики и официальные релизы.">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" id="btn-download-html" type="button">Скачать готовый index.html</button>
+          <button class="btn" id="btn-copy-json" type="button">Скопировать JSON-массив</button>
+          <button class="btn" id="btn-reset-draft" type="button">Сбросить локальный черновик</button>
+          <a class="btn" href="#catalog">Вернуться в каталог</a>
+        </div>
+      </div>
+
+      <div class="editor-card" id="add-song-card">
+        <h2 style="font-size:1.15rem;">+ Добавить песню</h2>
+        <p>Создайте новую запись с базовыми или произвольными вариантами (<code>текст</code>, <code>аудио</code>, <code>ОтраженIA_1</code>, <code>ОтраженIA_2</code>, <code>Suno</code>, <code>Релиз</code> и др.). По умолчанию песня получает больший <code>orderIndex</code>, чтобы быть выше в сортировке «Сначала новые».</p>
+
+        <div class="add-song-grid">
+          <div class="field">
+            <label for="add-title">Название песни *</label>
+            <input id="add-title" type="text" placeholder="Например: Зимний трамвай">
+          </div>
+          <div class="field">
+            <label for="add-kind">Тип записи</label>
+            <select id="add-kind" style="width:100%;padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.86rem;">
+              <option value="song">Песня</option>
+              <option value="collection">Сборник</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-note">Пометка (необязательно)</label>
+            <input id="add-note" type="text" value="Новая песня" placeholder="Новая песня">
+          </div>
+          <div class="field">
+            <label for="add-max-url">Главная ссылка МАКС</label>
+            <input id="add-max-url" type="url" placeholder="https://max.ru/...">
+          </div>
+          <div class="field">
+            <label for="add-release-url">Ссылка на релиз / смартлинк</label>
+            <input id="add-release-url" type="url" placeholder="https://...">
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;">
+          <label class="add-song-check">
+            <input type="checkbox" id="add-is-release">
+            <span>Официальный релиз (попадёт в раздел «РЕЛИЗЫ»)</span>
+          </label>
+        </div>
+
+        <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Быстрые наборы вариантов:</div>
+        <div class="add-song-presets" id="add-song-presets">
+          <button class="btn btn-sm" type="button" data-preset="full">Базовый набор + ОтраженIA 1–2 + Suno</button>
+          <button class="btn btn-sm" type="button" data-preset="text-audio">Только текст и аудио</button>
+          <button class="btn btn-sm" type="button" data-preset="release">Полный с Релизом</button>
+          <button class="btn btn-sm" type="button" data-preset="add-otrazhenia">+ ОтраженIA ещё</button>
+          <button class="btn btn-sm" type="button" data-preset="add-suno">+ Suno ещё</button>
+          <button class="btn btn-sm" type="button" data-preset="add-riffusion">+ Riffusion ещё</button>
+          <button class="btn btn-sm" type="button" data-preset="add-row">+ Свой вариант</button>
+        </div>
+
+        <div class="add-song-versions" id="add-song-versions"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" id="btn-add-song" type="button">Добавить песню в каталог</button>
+          <button class="btn" id="btn-clear-add-form" type="button">Очистить форму</button>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h2 style="font-size:1.1rem;">Массовая вставка ссылок</h2>
+        <p>Формат строк: <code>Название песни | https://max.ru/...</code> (разделитель <code>|</code> или табуляция).</p>
+        <div class="field" style="margin-bottom:10px;">
+          <textarea id="bulk-paste" rows="4" placeholder="Далеко-далеко | https://max.ru/...\nМаяки | https://max.ru/..."></textarea>
+        </div>
+        <button class="btn btn-gold btn-sm" id="btn-apply-bulk" type="button">Применить список</button>
+      </div>
+
+      <div class="editor-card">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;">
+          <strong id="editor-progress">Заполнено ссылок: 0 из 80</strong>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <input id="editor-search" class="search-input" style="padding:7px 14px;width:210px;font-size:0.84rem;" type="search" placeholder="Фильтр по названию…">
+            <button class="chip active" data-ed-filter="all" type="button">Все</button>
+            <button class="chip" data-ed-filter="missing" type="button">Без ссылки</button>
+            <button class="chip chip-release" data-ed-filter="release" type="button">Релизы</button>
+          </div>
+        </div>
+        <div class="editor-list" id="editor-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© «Музыкальная шкатулка» · Проект ANAГКН</span>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#releases">Релизы</a>
+        <a href="#favorites">Любимое</a>
+        <a href="#edit" id="footer-edit-link">Для автора: ссылки МАКС</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="site-config" type="application/json">
+{
+  "channelUrl": "https://max.ru/join/Fl5iRKtuLb2btmb6CGrvhQF2HkvigrwA6Bfkcd9qDOU",
+  "channelSubtitle": "Свежие публикации, черновики и официальные релизы."
+}
+  </script>
+
+  <script id="catalog-data" type="application/json">
+[
+  {"id":"arlekin","title":"Арлекино","kind":"song","isRelease":false,"orderIndex":0,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""},{"label":"Suno+Riffusion2","type":"hybrid","url":""},{"label":"Suno+Riffusion3","type":"hybrid","url":""},{"label":"Suno+Riffusion4","type":"hybrid","url":""}]},
+  {"id":"belyj-angel","title":"Белый Ангел","kind":"song","isRelease":false,"orderIndex":1,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion_англ","type":"riffusion","url":""}]},
+  {"id":"belyj-sneg","title":"Белый снег","kind":"song","isRelease":true,"orderIndex":2,"maxUrl":"https://max.ru/c/-72879772004563/AZ1dNJ3qXGg","releaseUrl":"https://parallaxmusic.ru/s/wjzf3CfceA","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"🎶 БЕЛЫЙ СНЕГ  Белый снег за окном, белый снег Город спит в колыбели зимы Ему снится весенний рассвет Птичий гомон и шелест листвы  Ему снятся улыбки людей  Море света и море любви И весёлая песня-капель И дыхание теплой земли  От чего, моя радость, грустишь, -  Белый снег за окном, белый снег... Небо дарит земле эту тишь Этот светлый покров - оберег  И невидимый Мастер Мороз Нарисует узор на стекле -  Это музыка смеха и слез, Та, что жизнь напевает тебе  А потом кружевница-зима Превратит все деревья в хрусталь И как дивная песня-мечта Нас поманит звенящая даль.   А сейчас мир иначе звучит  За окном белый цвет,  белый снег  Только слышно, как сердце стучит Словно время замедлило бег.   Белый снег... Белый снег... Белый снег...  ~2008 - 2009 г"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1dOp8xPMo"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1dOw5-fPA"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/wjzf3CfceA"}]},
+  {"id":"veresk","title":"Вереск","kind":"song","isRelease":false,"orderIndex":3,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno1.1","type":"suno","url":""},{"label":"Suno1.2","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""}]},
+  {"id":"veter-v-tvoih-glazah","title":"Ветер в твоих глазах","kind":"song","isRelease":false,"orderIndex":4,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""}]},
+  {"id":"voda-gorela","title":"Вода горела в твоих ладонях","kind":"song","isRelease":false,"orderIndex":5,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""},{"label":"Riffusion","type":"riffusion","url":""}]},
+  {"id":"vozvrashchenie-s-vojny","title":"Возвращение с войны","kind":"song","isRelease":false,"orderIndex":6,"maxUrl":"https://max.ru/c/-72879772004563/AZ4MMeGzOm8","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ4MTVC7Bhw"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ4MTe5SVGU"}]},
+  {"id":"vremya-serebryanyh-snov","title":"Время серебряных снов","kind":"song","isRelease":false,"orderIndex":7,"maxUrl":"https://max.ru/c/-72879772004563/AaItoTQIS78","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaItosJmaJI"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaIto6Cocss"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaIto_DHEzQ"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaIyYVKRHoo"},{"label":"Riffusion1.1","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaI3kz70CzI"},{"label":"Riffusion1.2","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaI3qqqRTc4"},{"label":"Riffusion2.1","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJRl4xIE_A"},{"label":"Riffusion2.2","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJRl-n_LtM"},{"label":"Riffusion2.3_Rock","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJRmF8JLhU"},{"label":"Riffusion3.1","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJbzr7-Ki0"},{"label":"Riffusion3.2","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJbz-kRbEA"},{"label":"Riffusion3.3","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJb0B3MXec"},{"label":"Riffusion4.1","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJgtQ6XZBo"},{"label":"Riffusion4.2","type":"riffusion","url":"https://max.ru/c/-72879772004563/AaJgtizian0"},{"label":"Suno+Riffusion1.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaI80tevXaY"},{"label":"Suno+Riffusion1.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaI81Nbtcyw"},{"label":"Suno+Riffusion1.3","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaI81oRoW1I"},{"label":"Suno+Riffusion1.4_Rock","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaI820AoABM"},{"label":"Suno+Riffusion2.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaJMm96SKLQ"},{"label":"Suno+Riffusion2.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaJMnE93B_U"},{"label":"Suno+Riffusion2.3","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaJMnIiWePA"},{"label":"Suno+Riffusion2.4","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaJMnMGjTKk"},{"label":"Suno+Riffusion2.5_Rock","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaJMnSeQG7A"}]},
+  {"id":"vse-segodnya-bylo","title":"Все сегодня было","kind":"song","isRelease":false,"orderIndex":8,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"vstan-u-reki","title":"Встань у реки","kind":"song","isRelease":false,"orderIndex":9,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""}]},
+  {"id":"vyklyuchi-svet","title":"Выключи свет","kind":"song","isRelease":false,"orderIndex":10,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Suno7","type":"suno","url":""}]},
+  {"id":"v-kruge-sveta","title":"В круге света","kind":"song","isRelease":false,"orderIndex":11,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3.1","type":"riffusion","url":""},{"label":"Riffusion3.2","type":"riffusion","url":""}]},
+  {"id":"graf-mantanama","title":"Граф Мантанама","kind":"song","isRelease":false,"orderIndex":12,"maxUrl":"https://max.ru/c/-72879772004563/AZ2l4GRPJZo","releaseUrl":"https://parallaxmusic.ru/s/AUQMvAcNOP","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ2l4QD3YkY"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ2l4Zo-Xo4"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ2l53W1Fvo"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ2mgp6WMNs"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ27MHEubok"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3AgbBmF8c"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3I-1gUGS8"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3JrrGWF3A"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ2rXcOBLnc"}]},
+  {"id":"daleko-daleko","title":"Далеко-далеко","kind":"song","isRelease":true,"orderIndex":13,"maxUrl":"https://max.ru/c/-72879772004563/AZ9clUOqVCo","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ9clxq6DOk"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ9cl6waGEA"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ9cmC7kWHk"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ9cohvFU0g"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ9crCvFS1g"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ9cvGXUV4Y"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9haSP_PBQ"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9hajO1W6g"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9hcMNNYlE"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9heHHKAac"},{"label":"Suno3.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9heHHKAac"},{"label":"Suno3.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9heNewCME"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/AUQMvAcNOP"}]},
+  {"id":"devushka-v-golubom","title":"Девушка в голубом","kind":"song","isRelease":false,"orderIndex":14,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""}]},
+  {"id":"den-noch-1991","title":"День. Ночь (1991)","kind":"song","isRelease":false,"orderIndex":15,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"Ранняя версия 1991 года","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"ОтраженIA","type":"otrazhenia","url":""}]},
+  {"id":"den-noch-2026","title":"День. Ночь (2026)","kind":"song","isRelease":false,"orderIndex":16,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"Редакция 2026 года","versions":[{"label":"текст","type":"text","url":""},{"label":"ОтраженIA_1","type":"otrazhenia","url":""},{"label":"ОтраженIA_2","type":"otrazhenia","url":""},{"label":"ОтраженIA_3","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""}]},
+  {"id":"dobryj-vecher","title":"Добрый вечер","kind":"song","isRelease":false,"orderIndex":17,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""}]},
+  {"id":"doroga-v-tvoi-nebesa","title":"Дорога в твои небеса","kind":"song","isRelease":false,"orderIndex":18,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""}]},
+  {"id":"druid-petrov","title":"Друид Петров","kind":"song","isRelease":false,"orderIndex":19,"maxUrl":"https://max.ru/c/-72879772004563/AZ_iY6uyErQ","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ_iZQltOoY"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ_iZfDMXps"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ_iZn5zb5Y"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ_iarrVR3M"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ_mK4J0Htc"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ_njNihWSc"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ_sE1g8CFQ"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ_sFewObXw"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ_x5UnkMkI"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ_2K3vSWxk"}]},
+  {"id":"zhanna-dark","title":"Жанна д’Арк","kind":"song","isRelease":true,"orderIndex":20,"maxUrl":"https://max.ru/c/-72879772004563/AZ1oz-veUB0","releaseUrl":"https://parallaxmusic.ru/s/51bgf4Ee2W","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ1o016mUB0"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ1o133gU24"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1o4-OgTuw"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1o5jLrCpY"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1o5-toSbQ"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1o6Lp3frs"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/51bgf4Ee2W"}]},
+  {"id":"zavtra-budet-sreda","title":"Завтра будет среда","kind":"song","isRelease":false,"orderIndex":21,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""},{"label":"Riffusion4","type":"riffusion","url":""}]},
+  {"id":"zapretnaya-zona","title":"Запретная зона","kind":"song","isRelease":false,"orderIndex":22,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_3","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_4","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""}]},
+  {"id":"zvenigorod","title":"Звенигород","kind":"song","isRelease":false,"orderIndex":23,"maxUrl":"https://max.ru/c/-72879772004563/AZ2B8uSyV6s","releaseUrl":"","releaseNote":"","note":"В архиве Telegraph ссылки на аудио и ОтраженIA дублировались","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ2B84R3Zjg"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ2B9KpQFBU"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ2B-8-QX-w"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ2CAhh9Yjs"}]},
+  {"id":"zimnij-les","title":"Зимний лес","kind":"song","isRelease":true,"orderIndex":24,"maxUrl":"","releaseUrl":"https://parallaxmusic.ru/s/oJJ9tsPNnE","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno+Riffusion_ОтраженIA","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno+Riffusion2","type":"hybrid","url":""},{"label":"Suno+Riffusion3","type":"hybrid","url":""},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/oJJ9tsPNnE"}]},
+  {"id":"znak-radosti","title":"Знак Радости","kind":"song","isRelease":false,"orderIndex":25,"maxUrl":"https://max.ru/c/-72879772004563/AaAZYyOPDTQ","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaAZZ9e0HTM"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaAZaKcheBE"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaAZaXXBGH8"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaAdpGAEPfk"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaApmRWTVBk"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaAuD8t4fJM"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaAuEOj8Yek"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaA5hbB_EWE"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaA5heTsGMQ"},{"label":"Suno3.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaA-4MVYUSA"},{"label":"Suno3.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaA-4ScuRKM"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AaA_LP5ZS1U"}]},
+  {"id":"ivanushka","title":"Иванушка","kind":"song","isRelease":true,"orderIndex":26,"maxUrl":"https://max.ru/c/-72879772004563/AZ1UVGSoZMA","releaseUrl":"https://parallaxmusic.ru/s/LemmsCDoJ9","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ1UVc7zMz0"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ1UVhn8Y64"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1UVq0ZHtI"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1UVxqdSQs"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1eaVNyIlQ"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7HTKMrYLM"},{"label":"ОтраженIA_5","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7HTRDNPPg"},{"label":"ОтраженIA_6","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7HTW2SEeI"},{"label":"ОтраженIA_7","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7HTttJI54"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1UXf39bTw"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1UXpGpO3s"},{"label":"Релиз","type":"release","url":"https://max.ru/c/-72879772004563/AZ1eaG4Pc-U"}]},
+  {"id":"kogda-zarya-vraz","title":"Когда заря враз","kind":"song","isRelease":true,"orderIndex":27,"maxUrl":"","releaseUrl":"https://parallaxmusic.ru/s/ggIv-oeSvg","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""},{"label":"Suno+Riffusion2","type":"hybrid","url":""},{"label":"Suno+Riffusion3","type":"hybrid","url":""},{"label":"Suno+Riffusion4","type":"hybrid","url":""},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/ggIv-oeSvg"}]},
+  {"id":"kogda-konchitsya-dozhd","title":"Когда кончится дождь","kind":"song","isRelease":false,"orderIndex":28,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Suno+Riffusion1.1","type":"hybrid","url":""},{"label":"Suno+Riffusion1.2","type":"hybrid","url":""},{"label":"Suno+Riffusion2","type":"hybrid","url":""},{"label":"Suno+Riffusion3","type":"hybrid","url":""},{"label":"Suno+Riffusion4","type":"hybrid","url":""}]},
+  {"id":"kolokolchik-serdca","title":"Колокольчик сердца","kind":"song","isRelease":true,"orderIndex":29,"maxUrl":"https://max.ru/c/-72879772004563/AZ63y_-9Fzo","releaseUrl":"https://parallaxmusic.ru/s/pD0JbgWCxH","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ63z79QcW8"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ630eQyFmw"},{"label":"ОтраженIA_1_","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ631md7Nbc"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ6321N5UqE"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ6334ODKu8"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ634mwxABM"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ68Ja4Xcto"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ68JhegVM0"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/pD0JbgWCxH"}]},
+  {"id":"konchilos-leto","title":"Кончилось лето","kind":"song","isRelease":true,"orderIndex":30,"maxUrl":"","releaseUrl":"https://parallaxmusic.ru/s/d41T1brlun","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2.1","type":"riffusion","url":""},{"label":"Riffusion2.2","type":"riffusion","url":""},{"label":"Riffusion2.3","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""},{"label":"Riffusion4","type":"riffusion","url":""},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/d41T1brlun"}]},
+  {"id":"legenda","title":"Легенда","kind":"song","isRelease":true,"orderIndex":31,"maxUrl":"","releaseUrl":"https://music.yandex.ru/album/42196519/track/151656659","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Релиз","type":"release","url":"https://music.yandex.ru/album/42196519/track/151656659"}]},
+  {"id":"legenda-o-rycare-lancelote","title":"Легенда о рыцаре Ланцелоте","kind":"song","isRelease":false,"orderIndex":32,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"listopad","title":"Листопад","kind":"song","isRelease":false,"orderIndex":33,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""}]},
+  {"id":"lyubov","title":"Любовь","kind":"song","isRelease":true,"orderIndex":34,"maxUrl":"","releaseUrl":"https://music.yandex.ru/album/42253620/track/151782930","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_3","type":"otrazhenia","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""},{"label":"Релиз","type":"release","url":"https://music.yandex.ru/album/42253620/track/151782930"}]},
+  {"id":"malchiku","title":"Мальчику","kind":"song","isRelease":false,"orderIndex":35,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno-Riffusion","type":"hybrid","url":""},{"label":"Suno-Riffusion2","type":"hybrid","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""}]},
+  {"id":"mayaki","title":"Маяки","kind":"song","isRelease":true,"orderIndex":36,"maxUrl":"https://max.ru/c/-72879772004563/AaG3aAsnJpU","releaseUrl":"https://parallaxmusic.ru/s/Bf2keVK2Xk","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaG3aH2XdzM"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AaG3aL0yTQc"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaG8NHj7W3g"},{"label":"Suno2.2_Rock","type":"suno","url":"https://max.ru/c/-72879772004563/AaG8NNtMd20"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/Bf2keVK2Xk"}]},
+  {"id":"milaya-moya-ne-plach","title":"Милая моя, не плачь","kind":"song","isRelease":false,"orderIndex":37,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2.1","type":"riffusion","url":""},{"label":"Riffusion2.2","type":"riffusion","url":""},{"label":"Riffusion2.3","type":"riffusion","url":""}]},
+  {"id":"mchatsya-gody-kilometry","title":"Мчатся годы-километры","kind":"song","isRelease":false,"orderIndex":38,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"my-budem","title":"Мы будем","kind":"song","isRelease":false,"orderIndex":39,"maxUrl":"https://max.ru/c/-72879772004563/AZ54mKCBDwE","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ54m3Z0RUo"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ54mq-PGo0"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ54pXvwD7w"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ54vTlpajs"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ59g6PnDw0"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ59nOlDRGs"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6D5DdFb98"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6JVkVbEIs"},{"label":"Suno5","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6JWlI3d1I"}]},
+  {"id":"my-znaem-drug-druga-davno","title":"Мы знаем друг друга давно","kind":"song","isRelease":true,"orderIndex":40,"maxUrl":"https://max.ru/c/-72879772004563/AaE2Vg-TI34","releaseUrl":"https://parallaxmusic.ru/s/7VT2znRhEF","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaE2VxtoebU"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaE2V1cZYhs"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaE2V9cvCsc"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaE2WAhQRCU"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaE6__8ZZy0"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaFArXxpXRY"},{"label":"ОтраженIA_5","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaFAraizdEQ"},{"label":"ОтраженIA_6_Rock","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaFKp4fcD6w"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AaFVMxe4Ip4"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaFaZb_5TlY"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaFaZiwZZJE"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AaFp54YUJ4Y"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AaFzegsDBb8"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/7VT2znRhEF"}]},
+  {"id":"my-shodim-s-uma","title":"Мы сходим с ума","kind":"song","isRelease":false,"orderIndex":41,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3.1","type":"suno","url":""},{"label":"Suno3.2","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""}]},
+  {"id":"nad-zemlej","title":"Над землей","kind":"song","isRelease":true,"orderIndex":42,"maxUrl":"https://max.ru/c/-72879772004563/AZ1POJkFeKY","releaseUrl":"https://parallaxmusic.ru/s/uxMlnE8ERR","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ1POufaRTw"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ1PO8c2A3o"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1PU9yuJNg"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1PVQcJewQ"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ5U-5MCXh8"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ5U-9SgcRQ"},{"label":"ОтраженIA_5","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ5U_CWudRA"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1PY-07HWE"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/uxMlnE8ERR"}]},
+  {"id":"napolnennyj-pustotoj","title":"Наполненный пустотой","kind":"song","isRelease":false,"orderIndex":43,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Suno7","type":"suno","url":""},{"label":"Suno8","type":"suno","url":""}]},
+  {"id":"na-krayu-sveta","title":"На краю света","kind":"song","isRelease":false,"orderIndex":44,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио1","type":"audio","url":""},{"label":"аудио2","type":"audio","url":""},{"label":"Riffusion1.1","type":"riffusion","url":""},{"label":"Riffusion1.2","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""}]},
+  {"id":"ne-speshi","title":"Не спеши","kind":"song","isRelease":false,"orderIndex":45,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"novogodnyaya-girlyanda","title":"Новогодняя гирлянда","kind":"song","isRelease":true,"orderIndex":46,"maxUrl":"","releaseUrl":"https://parallaxmusic.ru/s/haWTVVKovl","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/haWTVVKovl"}]},
+  {"id":"novyj-geroj","title":"Новый герой","kind":"song","isRelease":false,"orderIndex":1000,"maxUrl":"https://max.ru/c/-72879772004563/AaJ1oYqjKLc","releaseUrl":"","releaseNote":"","note":"Новая песня","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaJ1pGrderQ"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaJ1qQHbdjc"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaJ1sblJNXE"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaJ7BHIXLuE"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaKFAFOFeYI"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaKFALgqTsI"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AaKKQxZAKOc"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaKO2j8VApM"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaKO2xPzBJg"}]},
+  {"id":"oktyabr","title":"Октябрь","kind":"song","isRelease":true,"orderIndex":48,"maxUrl":"https://max.ru/c/-72879772004563/AaECq51PHD8","releaseUrl":"https://parallaxmusic.ru/s/ynCVNR0UNJ","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaECrZ33YHc"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaECrg0HZVw"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaECrp4BTUg"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaECryYkPFE"},{"label":"Suno+Riffusion1.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaENJ66rDqA"},{"label":"Suno+Riffusion1.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaENKKewUvs"},{"label":"Suno+Riffusion2.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEXeY9uRdQ"},{"label":"Suno+Riffusion2.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEXemmASSI"},{"label":"Suno+Riffusion2.3","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEXerYfEOQ"},{"label":"Suno+Riffusion2.4","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEXewB8cFc"},{"label":"Suno+Riffusion3.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEchJE2U_w"},{"label":"Suno+Riffusion3.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEchftFcWA"},{"label":"Suno+Riffusion3.3","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEchjoHSTY"},{"label":"Suno+Riffusion4.1","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEhtsaWAhM"},{"label":"Suno+Riffusion4.2","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEht5mfG80"},{"label":"Suno+Riffusion4.3","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEht7l3HIc"},{"label":"Suno+Riffusion4.4","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEhuDFtMlo"},{"label":"Suno+Riffusion4.5","type":"hybrid","url":"https://max.ru/c/-72879772004563/AaEhuFNqNYg"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaEsBBdNUxU"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaEsBStgUrU"},{"label":"Suno1.3","type":"suno","url":"https://max.ru/c/-72879772004563/AaEsBYluIVQ"},{"label":"Suno_Rock1","type":"suno","url":"https://max.ru/c/-72879772004563/AaExTxNtJac"},{"label":"Suno_Rock2","type":"suno","url":"https://max.ru/c/-72879772004563/AaExT0CcJ-g"},{"label":"Suno_Rock3","type":"suno","url":"https://max.ru/c/-72879772004563/AaExT2pWeqM"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/ynCVNR0UNJ"}]},
+  {"id":"on-videl-nebo","title":"Он видел небо","kind":"song","isRelease":false,"orderIndex":49,"maxUrl":"https://max.ru/c/-72879772004563/AZ96vcc4IxI","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ-LESnse3g"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ96vxAJBAE"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ9639ktQ0U"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ967AmRJqY"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ97HAYBe-E"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-LD8FnJi4"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-U-LhJCPE"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-Vp88hf80"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-ZkfxMT9g"},{"label":"Suno5","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-ZlEm4aPM"},{"label":"Suno6","type":"suno","url":"https://max.ru/c/-72879772004563/AZ-Zlo8xIwQ"}]},
+  {"id":"osen","title":"Осень","kind":"song","isRelease":false,"orderIndex":50,"maxUrl":"https://max.ru/c/-72879772004563/AaH6LE6vYHU","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaH6LUVJQQY"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaH6LbA_Xa8"},{"label":"ОтраженIA_1.1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaH9lXkuRg4"},{"label":"ОтраженIA_1.2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaH9lmFQepo"},{"label":"ОтраженIA_2.1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaIDSe5TA7Y"},{"label":"ОтраженIA_2.2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaIDSivGR0Q"}]},
+  {"id":"ocharovannyj-strannik","title":"Очарованный странник","kind":"song","isRelease":false,"orderIndex":51,"maxUrl":"https://max.ru/c/-72879772004563/AZ84pSDYBx8","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ84ph4uHnI"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ84pwqdVLo"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ84p692f-c"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ84qD3lXOA"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ89pR0tFUw"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9L7pAfHuM"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9L8Fg1GfY"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9L9i87LAo"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ9L-n5VGkY"}]},
+  {"id":"podarok","title":"Подарок","kind":"song","isRelease":true,"orderIndex":52,"maxUrl":"https://max.ru/c/-72879772004563/AZ76jYA1BbQ","releaseUrl":"https://parallaxmusic.ru/s/VME6Q5L4oH","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ76j5xpRKY"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ76kAi0Hck"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ76kMDEUuI"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ76kSY1Kpw"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ76kY39LLs"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ76kdSmVNQ"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DNhOXfVw"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DNvPJbPc"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DTHFFSvs"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DTcjNUO0"},{"label":"Suno2.3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DTgzkfus"},{"label":"Suno3.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DXlaAGfs"},{"label":"Suno3.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DXxOxaKw"},{"label":"Suno3.3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DX0Dhayc"},{"label":"Suno4.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DuHRiN5c"},{"label":"Suno4.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8DuNv4ddc"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/VME6Q5L4oH"}]},
+  {"id":"posmotri-mne-v-glaza","title":"Посмотри мне в глаза","kind":"song","isRelease":false,"orderIndex":53,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""},{"label":"Suno1.1","type":"suno","url":""},{"label":"Suno1.2","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5.1","type":"suno","url":""},{"label":"Suno5.2","type":"suno","url":""}]},
+  {"id":"proshedshij-den-rozhdeniya","title":"Прошедший день рождения","kind":"song","isRelease":false,"orderIndex":54,"maxUrl":"https://max.ru/c/-72879772004563/AaHqqG6mDzQ","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaHvtlZbGfs"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaHqqOkAU1A"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaHqsq6UZ6o"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaHvst_5exU"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaH0jFIiCUI"}]},
+  {"id":"proshchaj","title":"Прощай","kind":"song","isRelease":false,"orderIndex":55,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""}]},
+  {"id":"pustye-mesta","title":"Пустые места","kind":"song","isRelease":false,"orderIndex":56,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2.1","type":"suno","url":""},{"label":"Suno2.2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Suno7","type":"suno","url":""},{"label":"Suno8","type":"suno","url":""},{"label":"Suno9","type":"suno","url":""}]},
+  {"id":"radost-moya","title":"Радость моя","kind":"song","isRelease":true,"orderIndex":57,"maxUrl":"https://max.ru/c/-72879772004563/AZ8jzUWzN_8","releaseUrl":"https://parallaxmusic.ru/s/VOawCYFyG2","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ8j5AGOZS8"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ8j5SJUN3k"},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j5waVZv8"},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j570SNPI"},{"label":"Suno_ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j6EUZIf0"},{"label":"Suno_ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j6Lc3YKw"},{"label":"Suno_ОтраженIA_5","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j6hZDT-M"},{"label":"Suno_ОтраженIA_6","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ8j6ovleb8"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8j7FdySqs"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8j7VmSE98"},{"label":"Suno1.3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8j7YprMBI"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ8j72JyVak"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaBOhCT2G5A"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/VOawCYFyG2"}]},
+  {"id":"segodnya-vremya-budet-idti-nazad","title":"Сегодня время будет идти назад","kind":"song","isRelease":false,"orderIndex":58,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""}]},
+  {"id":"segodnya-my-budem-molchat","title":"Сегодня мы будем молчать","kind":"song","isRelease":false,"orderIndex":59,"maxUrl":"https://max.ru/c/-72879772004563/AaGI5GFzWrU","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaGI5NdYask"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaGI5uKNHOk"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaGI51tkKc4"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaGTDGURIT8"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaGWwmZ2L1A"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaGiZFHee9w"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaGiZI9ZSWg"},{"label":"Suno1.3","type":"suno","url":"https://max.ru/c/-72879772004563/AaGiZLSlBv0"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AaGx0dWxbTc"}]},
+  {"id":"sentyabr","title":"Сентябрь","kind":"song","isRelease":false,"orderIndex":60,"maxUrl":"https://max.ru/c/-72879772004563/AaCwx-_gEgQ","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaCwyIivbPU"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaCxHg6BaMM"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaC1gnWTGUA"},{"label":"Suno1.3","type":"suno","url":"https://max.ru/c/-72879772004563/AaC1grCxBCw"}]},
+  {"id":"skazhi-mne-svoe-imya","title":"Скажи мне свое имя","kind":"song","isRelease":false,"orderIndex":61,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno+Riffusion","type":"hybrid","url":""}]},
+  {"id":"snegopad","title":"Снегопад","kind":"song","isRelease":false,"orderIndex":1001,"maxUrl":"https://max.ru/c/-72879772004563/AaJhI4hfcag","releaseUrl":"","releaseNote":"","note":"Новая песня","versions":[{"label":"Тест","type":"text","url":"https://max.ru/c/-72879772004563/AaJhJqTKUMw"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaJhJ9UqCP0"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaJhKpYHXBA"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaJq3bqOAq0"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaJwFmkdM2E"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaJwFsVgHWI"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AaJwG8ICcqI"}]},
+  {"id":"spasibo-tebe","title":"Спасибо тебе","kind":"song","isRelease":true,"orderIndex":63,"maxUrl":"https://max.ru/c/-72879772004563/AZ6d2U3XOXA","releaseUrl":"https://parallaxmusic.ru/s/hXnT7r6x5n","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ6d3NatFC8"},{"label":"аудио_1","type":"audio","url":"https://max.ru/c/-72879772004563/AZ6d5gKeVcA"},{"label":"аудио_2","type":"audio","url":"https://max.ru/c/-72879772004563/AZ6d5l9MOpc"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ6d58yROVU"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ6d6nBiD9o"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ6d7rzCfc0"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6eBIvcKk8"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6eBN5cM1c"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6jS91jIRM"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ6jTE0YaXo"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/hXnT7r6x5n"}]},
+  {"id":"strannye-igry","title":"Странные игры","kind":"song","isRelease":false,"orderIndex":64,"maxUrl":"https://max.ru/c/-72879772004563/AZ7hW97UTUY","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ7hYGn0e7I"},{"label":"аудио 1.1","type":"audio","url":"https://max.ru/c/-72879772004563/AZ7hXjBwKX8"},{"label":"аудио 1.2","type":"audio","url":"https://max.ru/c/-72879772004563/AZ7hXkjRCZY"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7hYkWPZ4c"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7lENW4Go4"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7lFCP2K9s"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ7l1XZWG9E"}]},
+  {"id":"s-teh-por","title":"С тех пор","kind":"song","isRelease":false,"orderIndex":65,"maxUrl":"https://max.ru/c/-72879772004563/AaDeUy77amg","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaDeVTqDHgQ"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaDeVaQPQfc"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaDeVk6TMJ4"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaDeVoo4eBk"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaDeVstWA-Q"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaDihWf0RtA"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaDiiqDheME"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AaDimA0_BNw"}]},
+  {"id":"teper-vy-na-ty","title":"Теперь вы на ты","kind":"song","isRelease":false,"orderIndex":66,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Suno7","type":"suno","url":""}]},
+  {"id":"tiho","title":"Тихо","kind":"song","isRelease":false,"orderIndex":67,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""},{"label":"Riffusion4","type":"riffusion","url":""},{"label":"Riffusion5","type":"riffusion","url":""}]},
+  {"id":"ty-vsegda-so-mnoj","title":"Ты всегда со мной","kind":"song","isRelease":false,"orderIndex":68,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""},{"label":"Riffusion3","type":"riffusion","url":""}]},
+  {"id":"ty-govorish-chto-ne-slyshish-menya","title":"Ты говоришь, что не слышишь меня","kind":"song","isRelease":false,"orderIndex":69,"maxUrl":"https://max.ru/c/-72879772004563/AaBT0Zn6UUE","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaBT1DWdeXg"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaBT1Vo5JRo"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaBT1ZcDByk"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaBeHbFQcdQ"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaBeHgiSIP0"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AaBjFBdObWg"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AaBoHnU9AG0"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AaBts3LzEio"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AaByEaouO5s"},{"label":"Suno5","type":"suno","url":"https://max.ru/c/-72879772004563/AaB8-orTfNA"},{"label":"Suno6.1","type":"suno","url":"https://max.ru/c/-72879772004563/AaCCC2NlVwQ"},{"label":"Suno6.2","type":"suno","url":"https://max.ru/c/-72879772004563/AaCCV5C5ElU"}]},
+  {"id":"ty-mne-prisnilas","title":"Ты мне приснилась","kind":"song","isRelease":true,"orderIndex":70,"maxUrl":"https://max.ru/c/-72879772004563/AZ4XcTvdMYo","releaseUrl":"https://parallaxmusic.ru/s/hmVKoTmZbw","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaKyY0S8KYc"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ4Xc3d1fvc"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ4XdZTuL9g"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ4kfn_eGNw"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ4XdnTCGyQ"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ4YOkCUcsY"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ4YOru7caY"},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ4YO2BRXzI"},{"label":"Релиз","type":"release","url":"https://parallaxmusic.ru/s/hmVKoTmZbw"}]},
+  {"id":"tyan-shan","title":"Тянь-Шань","kind":"song","isRelease":false,"orderIndex":71,"maxUrl":"https://max.ru/c/-72879772004563/AZ1FVpKoFl8","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ1FV4JXa8M"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ1FWFb4JUA"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1FWdFqF8g"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1FXGUHCUU"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ1FXRDeQOk"},{"label":"Suno","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FXe_hLhQ"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FXpnpO9Y"},{"label":"Suno3.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FXwnSDqQ"},{"label":"Suno3.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FX5PVG7Y"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FYPcxAwA"},{"label":"Suno5","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FYYJCZ6Y"},{"label":"Suno6","type":"suno","url":"https://max.ru/c/-72879772004563/AZ1FYdiGV20"}]},
+  {"id":"uspokoj-menya","title":"Успокой меня","kind":"song","isRelease":false,"orderIndex":72,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_3","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"fevral","title":"Февраль","kind":"song","isRelease":false,"orderIndex":73,"maxUrl":"https://max.ru/c/-72879772004563/AZ-vBr_hQn0","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ-vCJeVbiw"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ-vCXLBQiE"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-vCgy-PzE"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-vDMEgHqM"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-0MauTarU"},{"label":"ОтраженIA_4","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-0MhEfaDU"},{"label":"ОтраженIA_5.1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-5NP5iYgU"},{"label":"ОтраженIA_5.2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-5NTX4VXk"},{"label":"ОтраженIA_5.3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ-5NWV0QT4"},{"label":"Suno1.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--QrgQFRI"},{"label":"Suno1.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--RDnGZVQ"},{"label":"Suno2.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--SEqNV6U"},{"label":"Suno2.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--SP40aQs"},{"label":"Suno3.1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--V0aoPEU"},{"label":"Suno3.2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ--V-wLJtg"}]},
+  {"id":"hity-2025-goda","title":"Хиты 2025 года","kind":"collection","isRelease":false,"orderIndex":74,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"Итоговый сборник за 2025 год","versions":[{"label":"PRO-авторское","type":"hybrid","url":""},{"label":"PRO-чувствованное","type":"hybrid","url":""},{"label":"PRO-голосованное","type":"hybrid","url":""}]},
+  {"id":"ciryulnik","title":"Цирюльник","kind":"song","isRelease":false,"orderIndex":75,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno-Riffusion","type":"hybrid","url":""},{"label":"Riffusion","type":"riffusion","url":""},{"label":"Riffusion2","type":"riffusion","url":""}]},
+  {"id":"ej-uhnem","title":"Эй, ухнем","kind":"song","isRelease":false,"orderIndex":76,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno_ОтраженIA_1","type":"otrazhenia","url":""},{"label":"Suno_ОтраженIA_2","type":"otrazhenia","url":""},{"label":"Suno","type":"suno","url":""}]},
+  {"id":"elektrobritva","title":"Электробритва","kind":"song","isRelease":false,"orderIndex":77,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""},{"label":"Suno5","type":"suno","url":""},{"label":"Suno6","type":"suno","url":""},{"label":"Suno7","type":"suno","url":""},{"label":"Suno8","type":"suno","url":""},{"label":"Suno9","type":"suno","url":""}]},
+  {"id":"yasno","title":"Ясно","kind":"song","isRelease":false,"orderIndex":78,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""}]},
+  {"id":"ya-revnuyu-tebya","title":"Я ревную тебя","kind":"song","isRelease":false,"orderIndex":79,"maxUrl":"","releaseUrl":"","releaseNote":"","note":"","versions":[{"label":"текст","type":"text","url":""},{"label":"аудио","type":"audio","url":""},{"label":"Suno","type":"suno","url":""},{"label":"Suno2","type":"suno","url":""},{"label":"Suno3","type":"suno","url":""},{"label":"Suno4","type":"suno","url":""}]},
+  {"id":"sny-grafa-mantanama-2","title":"Сны графа Мантанама","kind":"song","isRelease":false,"orderIndex":1003,"maxUrl":"https://max.ru/c/-72879772004563/AZ3jb4kifAA","releaseUrl":"","releaseNote":"","note":"Новая песня","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AZ3spEYkLHA"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AZ3jcApTCd8"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ3jdwQMCJ4"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AZ3kOoPxTf4"},{"label":"Suno1","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3pMC8hN5E"},{"label":"Suno2","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3tWb-yZ80"},{"label":"Релиз","type":"release","url":""},{"label":"Suno3","type":"suno","url":"https://max.ru/c/-72879772004563/AZ3-PesiMpM"},{"label":"Suno4","type":"suno","url":"https://max.ru/c/-72879772004563/AZ4DpGmwd_8"}]},
+  {"id":"pismo","title":"Письмо","kind":"song","isRelease":false,"orderIndex":1004,"maxUrl":"https://max.ru/c/-72879772004563/AaKUXFQ9UK0","releaseUrl":"","releaseNote":"","note":"Новая песня","versions":[{"label":"текст","type":"text","url":"https://max.ru/c/-72879772004563/AaKUXbeQO7k"},{"label":"аудио","type":"audio","url":"https://max.ru/c/-72879772004563/AaKUXsvdCcc"},{"label":"ОтраженIA_1","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaKUZZuNbL4"},{"label":"ОтраженIA_2","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaKkAcBNDl0"},{"label":"ОтраженIA_3","type":"otrazhenia","url":"https://max.ru/c/-72879772004563/AaKo9vdPPtg"}]}
+]
+  </script>
+
+  <script>
+    (function () {
+      const DRAFT_KEY = "music_box_catalog_draft_v1";
+      const CONFIG_DRAFT_KEY = "music_box_config_draft_v1";
+      const THEME_KEY = "music_box_theme_v1";
+      const SORT_KEY = "music_box_sort_v1";
+      const FAV_SONGS_KEY = "music_box_fav_songs_v1";
+      const FAV_VERS_KEY = "music_box_fav_vers_v1";
+
+      function loadFavSet(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr);
+          }
+        } catch (e) {}
+        return new Set();
+      }
+      const favSongs = loadFavSet(FAV_SONGS_KEY);
+      const favVersions = loadFavSet(FAV_VERS_KEY);
+
+      function saveFavs() {
+        localStorage.setItem(FAV_SONGS_KEY, JSON.stringify([...favSongs]));
+        localStorage.setItem(FAV_VERS_KEY, JSON.stringify([...favVersions]));
+        updateFavCount();
+      }
+      function verFavKey(songId, label) {
+        return songId + "||" + label;
+      }
+      function totalFavCount() {
+        return favSongs.size + favVersions.size;
+      }
+      function updateFavCount() {
+        const el = document.getElementById("nav-count-fav");
+        if (el) el.textContent = totalFavCount();
+      }
+
+      const INITIAL_DOCTYPE = "<!DOCTYPE html>\n";
+      const INITIAL_RAW_HTML = document.documentElement.outerHTML;
+
+      function safeParseJson(id, fallback) {
+        try {
+          const el = document.getElementById(id);
+          return el ? JSON.parse(el.textContent.trim()) : fallback;
+        } catch (err) {
+          console.error("JSON parse error in #" + id, err);
+          return fallback;
+        }
+      }
+
+      const baseCatalog = safeParseJson("catalog-data", []);
+      const baseConfig = safeParseJson("site-config", { channelUrl: "", channelSubtitle: "" });
+
+      let hasDraft = false;
+      function loadWorkingCatalog() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              hasDraft = true;
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(baseCatalog));
+      }
+
+      function loadWorkingConfig() {
+        try {
+          const raw = localStorage.getItem(CONFIG_DRAFT_KEY);
+          if (raw) return Object.assign({}, baseConfig, JSON.parse(raw));
+        } catch (e) {}
+        return Object.assign({}, baseConfig);
+      }
+
+      let catalog = loadWorkingCatalog();
+      let config = loadWorkingConfig();
+
+      let currentFilter = "all";
+      let currentSearch = "";
+      let currentSort = localStorage.getItem(SORT_KEY) || "alpha";
+      let expandAll = false;
+      let editorFilter = "all";
+      let editorSearch = "";
+      const openIds = new Set();
+
+      const RU_COLLATOR = new Intl.Collator("ru", { sensitivity: "base", numeric: true });
+      const ALPHABET = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ".split("");
+
+      function normLetter(title) {
+        const ch = (title || "").trim().charAt(0).toUpperCase();
+        return ch === "Ё" ? "Е" : ch;
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isSafeUrl(u) {
+        if (!u || typeof u !== "string") return false;
+        const s = u.trim();
+        return /^https?:\/\/\S+/i.test(s) || /^max:\/\/\S+/i.test(s) || /^tg:\/\/\S+/i.test(s);
+      }
+
+      function getMaxSearchUrl(title) {
+        const base = isSafeUrl(config.channelUrl) ? config.channelUrl.trim() : "";
+        if (base) return base;
+        return "https://max.ru/?q=" + encodeURIComponent(title || "");
+      }
+
+      function countLinked() {
+        return catalog.filter(x => isSafeUrl(x.maxUrl) || isSafeUrl(x.releaseUrl)).length;
+      }
+      function countVersionLinks() {
+        return catalog.reduce((acc, x) => acc + (x.versions || []).filter(v => isSafeUrl(v.url)).length, 0);
+      }
+
+      function sortCatalog(list) {
+        const copy = [...list];
+        if (currentSort === "newest") {
+          return copy.sort((a, b) => {
+            const da = Number(a.orderIndex ?? 0);
+            const db = Number(b.orderIndex ?? 0);
+            if (db !== da) return db - da;
+            return RU_COLLATOR.compare(a.title, b.title);
+          });
+        }
+        return copy.sort((a, b) => RU_COLLATOR.compare(a.title, b.title));
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const btn = document.getElementById("theme-toggle");
+        btn.textContent = theme === "dark" ? "☀" : "☾";
+        btn.title = theme === "dark" ? "Светлая тема" : "Тёмная тема";
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      function renderStats() {
+        const total = catalog.length;
+        const relCount = catalog.filter(x => x.isRelease).length;
+        const linked = countLinked();
+
+        document.getElementById("stat-total").textContent = total;
+        document.getElementById("stat-releases").textContent = relCount;
+        document.getElementById("stat-linked").textContent = linked + "/" + total;
+        document.getElementById("nav-count-all").textContent = total;
+        document.getElementById("nav-count-releases").textContent = relCount;
+        updateFavCount();
+        document.getElementById("releases-footer-note").textContent = "Всего официальных релизов: " + relCount;
+        document.getElementById("draft-indicator").style.display = hasDraft ? "inline" : "none";
+
+        const bar = document.getElementById("channel-bar");
+        if (isSafeUrl(config.channelUrl)) {
+          bar.classList.add("visible");
+          document.getElementById("channel-link").href = config.channelUrl.trim();
+          document.getElementById("channel-subtitle").textContent = config.channelSubtitle || "Свежие публикации, черновики и официальные релизы.";
+        } else {
+          bar.classList.remove("visible");
+        }
+      }
+
+      function getFilteredCatalog() {
+        const q = currentSearch.trim().toLowerCase();
+        return sortCatalog(catalog).filter(item => {
+          if (currentFilter === "release" && !item.isRelease) return false;
+          if (currentFilter === "linked" && !(isSafeUrl(item.maxUrl) || isSafeUrl(item.releaseUrl))) return false;
+          if (currentFilter === "versions" && (!item.versions || item.versions.length === 0)) return false;
+          if (currentFilter === "collection" && item.kind !== "collection") return false;
+          if (currentFilter === "favorites") {
+            const hasFavVer = (item.versions || []).some(v => favVersions.has(verFavKey(item.id, v.label)));
+            if (!favSongs.has(item.id) && !hasFavVer) return false;
+          }
+          if (!q) return true;
+          if (item.title.toLowerCase().includes(q)) return true;
+          if ((item.note || "").toLowerCase().includes(q)) return true;
+          if (item.isRelease && "релиз".includes(q)) return true;
+          if (item.kind === "collection" && "сборник".includes(q)) return true;
+          return (item.versions || []).some(ver => (ver.label || "").toLowerCase().includes(q));
+        });
+      }
+
+      function renderAlphaBar(availableLetters) {
+        const bar = document.getElementById("alpha-bar");
+        if (currentSort !== "alpha") {
+          bar.classList.add("hidden");
+          return;
+        }
+        bar.classList.remove("hidden");
+        const letters = [...ALPHABET];
+        availableLetters.forEach(l => {
+          if (l && !letters.includes(l)) letters.push(l);
+        });
+        bar.innerHTML = letters.map(l => {
+          const has = availableLetters.has(l);
+          return `<a class="alpha-link${has ? "" : " disabled"}" href="#letter-${encodeURIComponent(l)}" data-letter="${esc(l)}">${esc(l)}</a>`;
+        }).join("");
+      }
+
+      function renderSongRow(item, qActive) {
+        const hasVers = Array.isArray(item.versions) && item.versions.length > 0;
+        const isOpen = expandAll || openIds.has(item.id) || (qActive && hasVers && item.versions.some(v => (v.label || "").toLowerCase().includes(currentSearch.trim().toLowerCase())));
+        const mainLink = isSafeUrl(item.maxUrl) ? item.maxUrl.trim() : (isSafeUrl(item.releaseUrl) ? item.releaseUrl.trim() : "");
+        const maxHref = mainLink || getMaxSearchUrl(item.title);
+        const isDirectMax = Boolean(mainLink);
+
+        const titleHtml = isDirectMax
+          ? `<a class="song-title" href="${esc(mainLink)}" target="_blank" rel="noopener">${esc(item.title)}</a>`
+          : `<span class="song-title">${esc(item.title)}</span>`;
+
+        const badges = [];
+        if (item.isRelease) badges.push(`<span class="badge badge-release">★ Релиз</span>`);
+        if (item.kind === "collection") badges.push(`<span class="badge badge-collection">Сборник</span>`);
+        if ((item.note || "").toLowerCase().includes("новая") || Number(item.orderIndex ?? 0) >= catalog.length - 2) {
+          badges.push(`<span class="badge badge-new">Новинка</span>`);
+        }
+
+        const noteHtml = item.note ? `<div class="song-note">${esc(item.note)}</div>` : "";
+
+        const maxBtn = isDirectMax
+          ? `<a class="btn btn-max btn-sm" href="${esc(maxHref)}" target="_blank" rel="noopener">МАКС ↗</a>`
+          : `<a class="btn btn-max btn-sm" href="${esc(maxHref)}" target="_blank" rel="noopener" title="Найти в МАКС">МАКС ↗</a>`;
+
+        const relBtn = (item.isRelease && isSafeUrl(item.releaseUrl) && item.releaseUrl.trim() !== mainLink)
+          ? `<a class="btn btn-gold btn-sm" href="${esc(item.releaseUrl.trim())}" target="_blank" rel="noopener">Релиз ↗</a>`
+          : "";
+
+        const verToggle = hasVers
+          ? `<button class="toggle-versions" type="button" data-toggle-id="${esc(item.id)}" aria-expanded="${isOpen ? "true" : "false"}">${item.versions.length} ${verWord(item.versions.length)} <span class="caret">▾</span></button>`
+          : "";
+
+        let drawer = "";
+        if (hasVers) {
+          const pills = item.versions.map(ver => {
+            const cls = "ver-pill v-" + esc(ver.type || "other");
+            const vKey = verFavKey(item.id, ver.label);
+            const isVFav = favVersions.has(vKey);
+            const inner = isSafeUrl(ver.url)
+              ? `<a class="${cls}" href="${esc(ver.url.trim())}" target="_blank" rel="noopener">${esc(ver.label)} ↗</a>`
+              : `<span class="${cls}">${esc(ver.label)}</span>`;
+            return `<span class="ver-pill-wrap">${inner}<button class="ver-fav-btn${isVFav ? " is-fav" : ""}" type="button" data-fav-ver="${esc(vKey)}" title="${isVFav ? "Убрать вариант из любимого" : "В любимое"}" aria-pressed="${isVFav ? "true" : "false"}">${isVFav ? "♥" : "♡"}</button></span>`;
+          }).join("");
+          drawer = `<div class="versions-drawer"><div class="versions-grid">${pills}</div></div>`;
+        }
+
+        return `
+          <article class="song-item${isOpen ? " open" : ""}" data-id="${esc(item.id)}">
+            <div class="song-main">
+              <div class="song-info">
+                <div class="song-title-line">${titleHtml}${badges.join("")}</div>
+                ${noteHtml}
+              </div>
+              <div class="song-actions"><button class="fav-btn${favSongs.has(item.id) ? " is-fav" : ""}" type="button" data-fav-song="${esc(item.id)}" title="${favSongs.has(item.id) ? "Убрать из любимого" : "Добавить в любимое"}" aria-pressed="${favSongs.has(item.id) ? "true" : "false"}">${favSongs.has(item.id) ? "♥" : "♡"}</button>${verToggle}${relBtn}${maxBtn}</div>
+            </div>
+            ${drawer}
+          </article>`;
+      }
+
+      function renderCatalog() {
+        renderStats();
+        const filtered = getFilteredCatalog();
+        const container = document.getElementById("catalog-container");
+        const sortText = currentSort === "newest" ? "сначала новые" : "по алфавиту (А–Я)";
+        document.getElementById("results-count").textContent = `Показано: ${filtered.length} из ${catalog.length} · ${sortText}`;
+
+        const qActive = currentSearch.trim().length > 0;
+
+        if (filtered.length === 0) {
+          renderAlphaBar(new Set());
+          container.innerHTML = `
+            <div class="empty-state">
+              <strong style="display:block;font-family:var(--font-serif);font-size:1.15rem;margin-bottom:6px;">Ничего не найдено</strong>
+              Попробуйте изменить запрос или сбросить выбранный фильтр.
+            </div>`;
+          return;
+        }
+
+        if (currentSort === "newest") {
+          renderAlphaBar(new Set());
+          container.innerHTML = `
+            <section class="letter-group">
+              <div class="letter-heading"><h2>Сначала новые</h2><span>${filtered.length} позиций</span></div>
+              <div class="song-list">${filtered.map(item => renderSongRow(item, qActive)).join("")}</div>
+            </section>`;
+          return;
+        }
+
+        const groups = new Map();
+        filtered.forEach(item => {
+          const letter = normLetter(item.title) || "#";
+          if (!groups.has(letter)) groups.set(letter, []);
+          groups.get(letter).push(item);
+        });
+
+        renderAlphaBar(new Set(groups.keys()));
+
+        let html = "";
+        for (const [letter, list] of groups.entries()) {
+          const countLabel = list.length === 1 ? "1 позиция" : (list.length >= 2 && list.length <= 4 ? list.length + " позиции" : list.length + " позиций");
+          html += `<section class="letter-group" id="letter-${encodeURIComponent(letter)}">`;
+          html += `<div class="letter-heading"><h2>${esc(letter)}</h2><span>${countLabel}</span></div>`;
+          html += `<div class="song-list">${list.map(item => renderSongRow(item, qActive)).join("")}</div>`;
+          html += `</section>`;
+        }
+        container.innerHTML = html;
+      }
+
+      function verWord(n) {
+        const mod10 = n % 10, mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return "версия";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "версии";
+        return "версий";
+      }
+
+      function renderReleases() {
+        const grid = document.getElementById("releases-grid");
+        const releases = sortCatalog(catalog.filter(x => x.isRelease));
+
+        grid.innerHTML = releases.map((item, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const verCount = Array.isArray(item.versions) ? item.versions.length : 0;
+          const metaParts = [];
+          if (item.releaseNote) metaParts.push(item.releaseNote);
+          if (verCount > 0) metaParts.push(verCount + " " + verWord(verCount) + " в архиве");
+          else metaParts.push("Официальное издание");
+
+          const hasRel = isSafeUrl(item.releaseUrl);
+          const hasMax = isSafeUrl(item.maxUrl);
+
+          const actions = [];
+          if (hasRel) {
+            actions.push(`<a class="btn btn-primary btn-sm" href="${esc(item.releaseUrl.trim())}" target="_blank" rel="noopener">Слушать релиз ↗</a>`);
+          }
+          actions.push(`<a class="btn btn-max btn-sm" href="${esc(hasMax ? item.maxUrl.trim() : getMaxSearchUrl(item.title))}" target="_blank" rel="noopener">МАКС ↗</a>`);
+          if (verCount > 0) {
+            actions.push(`<button class="btn btn-sm" type="button" data-jump-song="${esc(item.title)}">Все версии</button>`);
+          }
+
+          return `
+            <article class="release-card">
+              <div class="release-card-top">
+                <div class="release-disc" aria-hidden="true">
+                  <span class="release-num">${num}</span>
+                </div>
+                <div style="min-width:0;">
+                  <span class="badge badge-release">★ Релиз</span>
+                  <h2 class="release-title">${esc(item.title)}</h2>
+                  <div class="release-meta">${esc(metaParts.join(" · "))}</div>
+                </div>
+              </div>
+              <div class="release-actions">${actions.join("")}</div>
+            </article>`;
+        }).join("");
+      }
+
+      function renderFavorites() {
+        const container = document.getElementById("favorites-container");
+        if (!container) return;
+
+        const likedSongs = sortCatalog(catalog.filter(item => favSongs.has(item.id)));
+        const likedVers = [];
+        catalog.forEach(item => {
+          (item.versions || []).forEach(ver => {
+            const key = verFavKey(item.id, ver.label);
+            if (favVersions.has(key)) {
+              likedVers.push({ song: item, ver, key });
+            }
+          });
+        });
+
+        if (likedSongs.length === 0 && likedVers.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <strong style="display:block;font-family:var(--font-serif);font-size:1.15rem;margin-bottom:6px;">В «Любимом» пока пусто</strong>
+              Нажимайте на сердечко <strong>♡</strong> рядом с песней или с конкретным вариантом в каталоге, чтобы сохранить их сюда.
+            </div>`;
+          return;
+        }
+
+        let html = "";
+        if (likedSongs.length > 0) {
+          html += `<h2 class="fav-section-title">♥ Любимые песни (${likedSongs.length})</h2>`;
+          html += `<div class="song-list">` + likedSongs.map(item => renderSongRow(item, false)).join("") + `</div>`;
+        }
+        if (likedVers.length > 0) {
+          html += `<h2 class="fav-section-title">♥ Любимые варианты (${likedVers.length})</h2>`;
+          html += likedVers.map(({ song, ver, key }) => {
+            const url = isSafeUrl(ver.url) ? ver.url.trim() : (isSafeUrl(song.maxUrl) ? song.maxUrl.trim() : getMaxSearchUrl(song.title));
+            return `
+              <div class="fav-list-card">
+                <div>
+                  <strong style="font-size:1rem;">${esc(song.title)}</strong>
+                  <div style="margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <span class="ver-pill v-${esc(ver.type || "other")}">${esc(ver.label)}</span>
+                    ${song.isRelease ? `<span class="badge badge-release">★ Релиз</span>` : ""}
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <a class="btn btn-max btn-sm" href="${esc(url)}" target="_blank" rel="noopener">Открыть в МАКС ↗</a>
+                  <button class="fav-btn is-fav" type="button" data-fav-ver="${esc(key)}" title="Убрать из любимого">♥</button>
+                </div>
+              </div>`;
+          }).join("");
+        }
+        container.innerHTML = html;
+      }
+
+      function saveDraft() {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(catalog));
+        localStorage.setItem(CONFIG_DRAFT_KEY, JSON.stringify(config));
+        hasDraft = true;
+        renderStats();
+      }
+
+      function renderEditor() {
+        document.getElementById("cfg-channel-url").value = config.channelUrl || "";
+        document.getElementById("cfg-channel-note").value = config.channelSubtitle || "";
+        document.getElementById("editor-progress").textContent =
+          "Заполнено ссылок: " + countLinked() + " из " + catalog.length + " · вариантов со ссылкой: " + countVersionLinks();
+
+        const q = editorSearch.trim().toLowerCase();
+        const rows = sortCatalog(catalog).filter(item => {
+          if (editorFilter === "missing" && (isSafeUrl(item.maxUrl) || isSafeUrl(item.releaseUrl))) return false;
+          if (editorFilter === "release" && !item.isRelease) return false;
+          if (q && !item.title.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const listEl = document.getElementById("editor-list");
+        if (rows.length === 0) {
+          listEl.innerHTML = `<div style="color:var(--text-soft);padding:12px;">Нет позиций по выбранному фильтру.</div>`;
+          return;
+        }
+
+        const openEdIds = new Set([...listEl.querySelectorAll(".editor-row.versions-open")].map(el => el.dataset.edId));
+        listEl.innerHTML = rows.map(item => {
+          const linked = isSafeUrl(item.maxUrl) || isSafeUrl(item.releaseUrl);
+          const vers = Array.isArray(item.versions) ? item.versions : [];
+          const verLinkedCount = vers.filter(v => isSafeUrl(v.url)).length;
+          const verGridHtml = `
+            <div class="editor-versions-toggle">
+              <span>Варианты (${verLinkedCount}/${vers.length} со ссылкой)</span>
+              <button class="btn btn-sm" type="button" data-ed-toggle-vers="${esc(item.id)}">${vers.length > 0 ? "Ссылки / + вариант" : "+ Добавить вариант"}</button>
+            </div>
+            <div class="editor-versions-grid">
+              ${vers.map((ver, idx) => `
+                <div class="editor-ver-item${isSafeUrl(ver.url) ? " has-ver-link" : ""}">
+                  <span class="editor-ver-label" title="${esc(ver.label)}">${esc(ver.label)}</span>
+                  <input type="url" data-ver-idx="${idx}" value="${esc(ver.url || "")}" placeholder="https://max.ru/..." />
+                  <button class="editor-ver-del" type="button" data-ed-del-ver="${idx}" title="Удалить вариант">×</button>
+                </div>
+              `).join("")}
+            </div>
+            <div class="editor-add-ver">
+              <input type="text" data-new-ver-label placeholder="Напр. Suno5, ОтраженIA_3" />
+              <select data-new-ver-type>
+                <option value="suno">Suno</option>
+                <option value="otrazhenia">ОтраженIA</option>
+                <option value="riffusion">Riffusion</option>
+                <option value="hybrid">Suno+Riffusion</option>
+                <option value="audio">аудио</option>
+                <option value="text">текст</option>
+                <option value="release">Релиз</option>
+              </select>
+              <input type="url" data-new-ver-url placeholder="Ссылка на пост МАКС (необязательно)" />
+              <button class="btn btn-primary btn-sm" type="button" data-ed-add-ver="${esc(item.id)}">+ Добавить</button>
+            </div>`;
+          const rowClasses = ["editor-row"];
+          if (linked) rowClasses.push("has-link");
+          if (item.isRelease) rowClasses.push("is-release-row");
+          if (openEdIds.has(item.id)) rowClasses.push("versions-open");
+          return `
+            <div class="${rowClasses.join(" ")}" data-ed-id="${esc(item.id)}">
+              <div class="editor-title-cell">
+                <strong>${esc(item.title)}</strong>
+                <div class="editor-title-meta">
+                  <button class="editor-rel-btn${item.isRelease ? " active" : ""}" type="button" data-ed-toggle-rel="${esc(item.id)}" aria-pressed="${item.isRelease ? "true" : "false"}">${item.isRelease ? "★ Релиз" : "+ Сделать релизом"}</button>
+                  <button class="editor-del-btn" type="button" data-ed-del-song="${esc(item.id)}" title="Удалить песню из каталога">Удалить</button>
+                </div>
+              </div>
+              <div class="editor-inputs">
+                <input type="url" data-field="maxUrl" value="${esc(item.maxUrl || "")}" placeholder="Ссылка на пост в МАКС" />
+                <input type="url" data-field="releaseUrl" value="${esc(item.releaseUrl || "")}" placeholder="${item.isRelease ? "Ссылка на релиз / смартлинк" : "Доп. ссылка (необязательно)"}" />
+              </div>
+              ${verGridHtml}
+            </div>`;
+        }).join("");
+      }
+
+      function formatCatalogJson(arr) {
+        const lines = ["["];
+        arr.forEach((item, idx) => {
+          const comma = idx < arr.length - 1 ? "," : "";
+          lines.push("  " + JSON.stringify(item) + comma);
+        });
+        lines.push("]");
+        const closeRe = new RegExp("<" + "/script", "gi");
+        return lines.join("\n").replace(closeRe, "<" + "\\/script");
+      }
+
+      function buildExportHtml() {
+        const closeRe = new RegExp("<" + "/script", "gi");
+        const formattedCatalog = formatCatalogJson(catalog);
+        const formattedConfig = JSON.stringify(config, null, 2).replace(closeRe, "<" + "\\/script");
+        const endTag = "<" + "/script>";
+        const siteCfgRe = new RegExp('<script id="site-config" type="application/json">[\\s\\S]*?' + endTag);
+        const catDataRe = new RegExp('<script id="catalog-data" type="application/json">[\\s\\S]*?' + endTag);
+        let out = INITIAL_DOCTYPE + INITIAL_RAW_HTML;
+        out = out.replace(
+          siteCfgRe,
+          () => '<script id="site-config" type="application/json">\n' + formattedConfig + '\n  ' + endTag
+        );
+        out = out.replace(
+          catDataRe,
+          () => '<script id="catalog-data" type="application/json">\n' + formattedCatalog + '\n  ' + endTag
+        );
+        return out;
+      }
+
+      function syncSortButtons() {
+        document.getElementById("sort-alpha").classList.toggle("active", currentSort === "alpha");
+        document.getElementById("sort-newest").classList.toggle("active", currentSort === "newest");
+      }
+
+      function route() {
+        const rawHash = (location.hash || "#catalog").slice(1);
+        let view = "catalog";
+        let scrollLetter = null;
+
+        if (rawHash === "releases") {
+          view = "releases";
+        } else if (rawHash === "favorites") {
+          view = "favorites";
+        } else if (rawHash === "edit") {
+          view = "edit";
+        } else if (rawHash.startsWith("letter-")) {
+          view = "catalog";
+          scrollLetter = rawHash;
+        }
+
+        document.getElementById("view-catalog").classList.toggle("active", view === "catalog");
+        document.getElementById("view-releases").classList.toggle("active", view === "releases");
+        document.getElementById("view-favorites").classList.toggle("active", view === "favorites");
+        document.getElementById("view-edit").classList.toggle("active", view === "edit");
+
+        document.getElementById("tab-catalog").classList.toggle("active", view === "catalog");
+        document.getElementById("tab-releases").classList.toggle("active", view === "releases");
+        document.getElementById("tab-favorites").classList.toggle("active", view === "favorites");
+
+        if (view === "releases") {
+          renderStats();
+          renderReleases();
+          document.title = "РЕЛИЗЫ — Музыкальная шкатулка";
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else if (view === "favorites") {
+          renderStats();
+          renderFavorites();
+          document.title = "Любимое — Музыкальная шкатулка";
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else if (view === "edit") {
+          renderStats();
+          renderEditor();
+          document.title = "Редактор ссылок — Музыкальная шкатулка";
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else {
+          syncSortButtons();
+          renderCatalog();
+          document.title = "Музыкальная шкатулка — оглавление и релизы";
+          if (scrollLetter) {
+            const target = document.getElementById(scrollLetter);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      window.addEventListener("hashchange", route);
+
+      const searchInput = document.getElementById("search-input");
+      const searchClear = document.getElementById("search-clear");
+      searchInput.addEventListener("input", () => {
+        currentSearch = searchInput.value;
+        searchClear.classList.toggle("visible", currentSearch.length > 0);
+        renderCatalog();
+      });
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        currentSearch = "";
+        searchClear.classList.remove("visible");
+        searchInput.focus();
+        renderCatalog();
+      });
+
+      document.querySelectorAll(".sort-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSort = btn.dataset.sort;
+          localStorage.setItem(SORT_KEY, currentSort);
+          syncSortButtons();
+          renderCatalog();
+        });
+      });
+
+      document.getElementById("filter-row").addEventListener("click", e => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("#filter-row .chip").forEach(c => c.classList.toggle("active", c === btn));
+        renderCatalog();
+      });
+
+      document.getElementById("toggle-all-versions").addEventListener("click", e => {
+        expandAll = !expandAll;
+        e.target.textContent = expandAll ? "Свернуть версии" : "Развернуть версии";
+        renderCatalog();
+      });
+
+      document.getElementById("catalog-container").addEventListener("click", e => {
+        const btn = e.target.closest("[data-toggle-id]");
+        if (!btn) return;
+        const id = btn.dataset.toggleId;
+        const card = btn.closest(".song-item");
+        if (card.classList.contains("open")) {
+          card.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+          openIds.delete(id);
+        } else {
+          card.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          openIds.add(id);
+        }
+      });
+
+      document.getElementById("alpha-bar").addEventListener("click", e => {
+        const a = e.target.closest("a.alpha-link");
+        if (!a || a.classList.contains("disabled")) return;
+        e.preventDefault();
+        const id = "letter-" + encodeURIComponent(a.dataset.letter);
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("releases-grid").addEventListener("click", e => {
+        const btn = e.target.closest("[data-jump-song]");
+        if (!btn) return;
+        const title = btn.dataset.jumpSong;
+        currentFilter = "all";
+        currentSearch = title;
+        searchInput.value = title;
+        searchClear.classList.add("visible");
+        document.querySelectorAll("#filter-row .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+        const match = catalog.find(x => x.title === title);
+        if (match) openIds.add(match.id);
+        location.hash = "#catalog";
+      });
+
+      document.getElementById("copy-releases-link").addEventListener("click", () => {
+        const url = location.href.split("#")[0] + "#releases";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast("Ссылка на страницу РЕЛИЗЫ скопирована"));
+        } else {
+          showToast(url);
+        }
+      });
+
+      document.getElementById("cfg-channel-url").addEventListener("input", e => {
+        config.channelUrl = e.target.value.trim();
+        saveDraft();
+      });
+      document.getElementById("cfg-channel-note").addEventListener("input", e => {
+        config.channelSubtitle = e.target.value;
+        saveDraft();
+      });
+
+      document.getElementById("editor-list").addEventListener("click", e => {
+        const delSongBtn = e.target.closest("[data-ed-del-song]");
+        if (delSongBtn) {
+          const row = delSongBtn.closest("[data-ed-id]");
+          if (!row) return;
+          const idx = catalog.findIndex(x => x.id === row.dataset.edId);
+          if (idx === -1) return;
+          const target = catalog[idx];
+          if (!confirm('Удалить песню «' + target.title + '» из каталога?')) return;
+          catalog.splice(idx, 1);
+          openIds.delete(target.id);
+          saveDraft();
+          renderEditor();
+          showToast('Песня «' + target.title + '» удалена');
+          return;
+        }
+        const relBtn = e.target.closest("[data-ed-toggle-rel]");
+        if (relBtn) {
+          const row = relBtn.closest("[data-ed-id]");
+          if (!row) return;
+          const item = catalog.find(x => x.id === row.dataset.edId);
+          if (!item) return;
+          item.isRelease = !item.isRelease;
+          if (item.isRelease && Array.isArray(item.versions)) {
+            const hasRelPill = item.versions.some(v => v.type === "release" || (v.label || "").toLowerCase() === "релиз");
+            if (!hasRelPill) {
+              item.versions.push({ label: "Релиз", type: "release", url: item.releaseUrl || "" });
+            }
+          }
+          saveDraft();
+          renderEditor();
+          showToast(item.isRelease ? ("«" + item.title + "» — добавлен статус «Релиз»") : ("Статус «Релиз» снят с «" + item.title + "»"));
+          return;
+        }
+        const addVerBtn = e.target.closest("[data-ed-add-ver]");
+        if (addVerBtn) {
+          const row = addVerBtn.closest("[data-ed-id]");
+          if (!row) return;
+          const item = catalog.find(x => x.id === row.dataset.edId);
+          if (!item) return;
+          const lblEl = row.querySelector("[data-new-ver-label]");
+          const typeEl = row.querySelector("[data-new-ver-type]");
+          const urlEl = row.querySelector("[data-new-ver-url]");
+          const label = (lblEl?.value || "").trim();
+          const type = typeEl?.value || "suno";
+          const rawUrl = (urlEl?.value || "").trim();
+          if (!label) {
+            showToast("Введите название варианта (например: Suno5)");
+            if (lblEl) lblEl.focus();
+            return;
+          }
+          if (!Array.isArray(item.versions)) item.versions = [];
+          item.versions.push({
+            label,
+            type,
+            url: isSafeUrl(rawUrl) ? rawUrl : ""
+          });
+          if (type === "release") item.isRelease = true;
+          row.classList.add("versions-open");
+          saveDraft();
+          renderEditor();
+          showToast("Добавлен вариант «" + label + "» к «" + item.title + "»");
+          return;
+        }
+        const delVerBtn = e.target.closest("[data-ed-del-ver]");
+        if (delVerBtn) {
+          const row = delVerBtn.closest("[data-ed-id]");
+          if (!row) return;
+          const item = catalog.find(x => x.id === row.dataset.edId);
+          if (!item || !Array.isArray(item.versions)) return;
+          const idx = Number(delVerBtn.dataset.edDelVer);
+          const removed = item.versions.splice(idx, 1)[0];
+          saveDraft();
+          renderEditor();
+          if (removed) showToast("Удалён вариант «" + removed.label + "»");
+          return;
+        }
+        const btn = e.target.closest("[data-ed-toggle-vers]");
+        if (!btn) return;
+        const row = btn.closest("[data-ed-id]");
+        if (row) row.classList.toggle("versions-open");
+      });
+
+      document.getElementById("editor-list").addEventListener("input", e => {
+        const row = e.target.closest("[data-ed-id]");
+        if (!row) return;
+        const item = catalog.find(x => x.id === row.dataset.edId);
+        if (!item) return;
+
+        const verInp = e.target.closest("input[data-ver-idx]");
+        if (verInp) {
+          const idx = Number(verInp.dataset.verIdx);
+          if (item.versions && item.versions[idx]) {
+            item.versions[idx].url = verInp.value.trim();
+            const wrap = verInp.closest(".editor-ver-item");
+            if (wrap) wrap.classList.toggle("has-ver-link", isSafeUrl(item.versions[idx].url));
+            const vers = item.versions;
+            const verLinkedCount = vers.filter(v => isSafeUrl(v.url)).length;
+            const toggleLabel = row.querySelector(".editor-versions-toggle span");
+            if (toggleLabel) toggleLabel.textContent = "Варианты (" + verLinkedCount + "/" + vers.length + " со ссылкой)";
+            saveDraft();
+          }
+        } else {
+          const inp = e.target.closest("input[data-field]");
+          if (!inp) return;
+          item[inp.dataset.field] = inp.value.trim();
+          row.classList.toggle("has-link", isSafeUrl(item.maxUrl) || isSafeUrl(item.releaseUrl));
+          saveDraft();
+        }
+        document.getElementById("editor-progress").textContent =
+          "Заполнено ссылок: " + countLinked() + " из " + catalog.length + " · вариантов со ссылкой: " + countVersionLinks();
+      });
+
+      document.getElementById("editor-search").addEventListener("input", e => {
+        editorSearch = e.target.value;
+        renderEditor();
+      });
+
+      document.querySelectorAll("[data-ed-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editorFilter = btn.dataset.edFilter;
+          document.querySelectorAll("[data-ed-filter]").forEach(c => c.classList.toggle("active", c === btn));
+          renderEditor();
+        });
+      });
+
+      document.getElementById("btn-apply-bulk").addEventListener("click", () => {
+        const text = document.getElementById("bulk-paste").value;
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let updated = 0;
+        let missed = [];
+        lines.forEach(line => {
+          const parts = line.split(/\s*\|\s*|\t+/);
+          if (parts.length < 2) return;
+          const titleKey = parts[0].trim().toLowerCase().replace(/ё/g, "е");
+          const item = catalog.find(x => x.title.toLowerCase().replace(/ё/g, "е") === titleKey);
+          if (!item) {
+            missed.push(parts[0].trim());
+            return;
+          }
+          if (parts.length >= 3) {
+            const verKey = parts[1].trim().toLowerCase().replace(/ё/g, "е");
+            const url = parts[2].trim();
+            const ver = (item.versions || []).find(v => (v.label || "").toLowerCase().replace(/ё/g, "е") === verKey);
+            if (ver && isSafeUrl(url)) {
+              ver.url = url;
+              updated++;
+            } else {
+              missed.push(parts[0].trim() + " / " + parts[1].trim());
+            }
+          } else {
+            const second = parts[1].trim();
+            const secondKey = second.toLowerCase().replace(/ё/g, "е");
+            if (secondKey === "релиз" || secondKey === "release") {
+              item.isRelease = true;
+              if (parts[2] && isSafeUrl(parts[2].trim())) {
+                item.releaseUrl = parts[2].trim();
+              }
+              updated++;
+            } else if (isSafeUrl(second)) {
+              item.maxUrl = second;
+              updated++;
+            } else {
+              missed.push(parts[0].trim());
+            }
+          }
+        });
+        if (updated > 0) {
+          saveDraft();
+          renderEditor();
+        }
+        if (missed.length > 0) {
+          showToast(`Обновлено: ${updated}. Не найдены: ${missed.slice(0, 3).join(", ")}${missed.length > 3 ? "…" : ""}`);
+        } else {
+          showToast(`Обновлено ссылок: ${updated}`);
+        }
+      });
+
+      document.getElementById("btn-download-html").addEventListener("click", () => {
+        const htmlOut = buildExportHtml();
+        const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 500);
+        showToast("Файл index.html скачан — загрузите его на GitHub Pages");
+      });
+
+      document.getElementById("btn-copy-json").addEventListener("click", () => {
+        const jsonText = formatCatalogJson(catalog);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(jsonText).then(() => showToast("JSON-массив скопирован в буфер"));
+        } else {
+          showToast("Браузер не дал доступ к буферу — скачайте index.html");
+        }
+      });
+
+      const addVersContainer = document.getElementById("add-song-versions");
+      const VER_TYPES = [
+        ["text", "текст"],
+        ["audio", "аудио"],
+        ["otrazhenia", "ОтраженIA"],
+        ["suno", "Suno"],
+        ["riffusion", "Riffusion"],
+        ["hybrid", "Suno+Riffusion"],
+        ["release", "Релиз"]
+      ];
+
+      function createAddVerRow(label, type, url) {
+        const row = document.createElement("div");
+        row.className = "add-ver-row";
+        const opts = VER_TYPES.map(([val, txt]) =>
+          `<option value="${val}"${val === type ? " selected" : ""}>${txt}</option>`
+        ).join("");
+        row.innerHTML = `
+          <input type="text" data-add-ver-label value="${esc(label || "")}" placeholder="Название (напр. ОтраженIA_1)" />
+          <select data-add-ver-type>${opts}</select>
+          <input type="url" data-add-ver-url value="${esc(url || "")}" placeholder="Ссылка на пост МАКС (необязательно)" />
+          <button class="btn btn-sm" type="button" data-add-ver-remove title="Удалить вариант">×</button>
+        `;
+        return row;
+      }
+
+      function setAddPreset(preset) {
+        addVersContainer.innerHTML = "";
+        const defaults = preset === "text-audio"
+          ? [
+              ["текст", "text"],
+              ["аудио", "audio"]
+            ]
+          : preset === "release"
+          ? [
+              ["текст", "text"],
+              ["аудио", "audio"],
+              ["ОтраженIA_1", "otrazhenia"],
+              ["ОтраженIA_2", "otrazhenia"],
+              ["Suno1", "suno"],
+              ["Suno2", "suno"],
+              ["Релиз", "release"]
+            ]
+          : [
+              ["текст", "text"],
+              ["аудио", "audio"],
+              ["ОтраженIA_1", "otrazhenia"],
+              ["ОтраженIA_2", "otrazhenia"],
+              ["Suno", "suno"]
+            ];
+        defaults.forEach(([lbl, tp]) => addVersContainer.appendChild(createAddVerRow(lbl, tp, "")));
+      }
+
+      function nextIndexedLabel(prefix, sep) {
+        const labels = [...addVersContainer.querySelectorAll("[data-add-ver-label]")].map(i => i.value.trim());
+        let n = 1;
+        while (labels.includes(prefix + sep + n)) n++;
+        return prefix + sep + n;
+      }
+
+      setAddPreset("full");
+
+      document.getElementById("add-song-presets").addEventListener("click", e => {
+        const btn = e.target.closest("[data-preset]");
+        if (!btn) return;
+        const p = btn.dataset.preset;
+        if (p === "full" || p === "text-audio" || p === "release") {
+          setAddPreset(p);
+        } else if (p === "add-otrazhenia") {
+          addVersContainer.appendChild(createAddVerRow(nextIndexedLabel("ОтраженIA", "_"), "otrazhenia", ""));
+        } else if (p === "add-suno") {
+          addVersContainer.appendChild(createAddVerRow(nextIndexedLabel("Suno", ""), "suno", ""));
+        } else if (p === "add-riffusion") {
+          addVersContainer.appendChild(createAddVerRow(nextIndexedLabel("Riffusion", ""), "riffusion", ""));
+        } else if (p === "add-row") {
+          addVersContainer.appendChild(createAddVerRow("", "text", ""));
+        }
+      });
+
+      addVersContainer.addEventListener("click", e => {
+        const rm = e.target.closest("[data-add-ver-remove]");
+        if (!rm) return;
+        rm.closest(".add-ver-row").remove();
+      });
+
+      function slugifyId(title) {
+        const map = {
+          а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",
+          к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",
+          х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
+        };
+        const base = title.toLowerCase().split("").map(ch => map[ch] ?? ch).join("")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
+        let candidate = base;
+        let i = 2;
+        while (catalog.some(x => x.id === candidate)) {
+          candidate = base + "-" + i++;
+        }
+        return candidate;
+      }
+
+      document.getElementById("btn-add-song").addEventListener("click", () => {
+        const titleEl = document.getElementById("add-title");
+        const title = titleEl.value.trim();
+        if (!title) {
+          showToast("Введите название песни");
+          titleEl.focus();
+          return;
+        }
+        const kind = document.getElementById("add-kind").value || "song";
+        const note = document.getElementById("add-note").value.trim();
+        const maxUrl = document.getElementById("add-max-url").value.trim();
+        const releaseUrl = document.getElementById("add-release-url").value.trim();
+        const isRelease = document.getElementById("add-is-release").checked;
+
+        const versions = [...addVersContainer.querySelectorAll(".add-ver-row")].map(row => {
+          const label = row.querySelector("[data-add-ver-label]").value.trim();
+          const type = row.querySelector("[data-add-ver-type]").value || "other";
+          const url = row.querySelector("[data-add-ver-url]").value.trim();
+          return label ? { label, type, url } : null;
+        }).filter(Boolean);
+
+        const maxOrder = catalog.reduce((m, x) => Math.max(m, Number(x.orderIndex ?? 0)), 0);
+        const newItem = {
+          id: slugifyId(title),
+          title,
+          kind,
+          isRelease,
+          orderIndex: Math.max(maxOrder + 1, 1000),
+          maxUrl: isSafeUrl(maxUrl) ? maxUrl : "",
+          releaseUrl: isSafeUrl(releaseUrl) ? releaseUrl : "",
+          releaseNote: "",
+          note,
+          versions
+        };
+
+        catalog.push(newItem);
+        saveDraft();
+        renderEditor();
+        showToast("Песня «" + title + "» добавлена в каталог");
+      });
+
+      document.getElementById("btn-clear-add-form").addEventListener("click", () => {
+        document.getElementById("add-title").value = "";
+        document.getElementById("add-note").value = "Новая песня";
+        document.getElementById("add-max-url").value = "";
+        document.getElementById("add-release-url").value = "";
+        document.getElementById("add-is-release").checked = false;
+        setAddPreset("full");
+      });
+
+            document.getElementById("btn-reset-draft").addEventListener("click", () => {
+        localStorage.removeItem(DRAFT_KEY);
+        localStorage.removeItem(CONFIG_DRAFT_KEY);
+        hasDraft = false;
+        catalog = JSON.parse(JSON.stringify(baseCatalog));
+        config = Object.assign({}, baseConfig);
+        renderEditor();
+        renderStats();
+        showToast("Локальный черновик сброшен");
+      });
+
+      document.addEventListener("click", e => {
+        const songFavBtn = e.target.closest("[data-fav-song]");
+        if (songFavBtn) {
+          const id = songFavBtn.dataset.favSong;
+          const song = catalog.find(x => x.id === id);
+          if (favSongs.has(id)) {
+            favSongs.delete(id);
+            showToast("Убрано из «Любимого»" + (song ? ": «" + song.title + "»" : ""));
+          } else {
+            favSongs.add(id);
+            showToast("Добавлено в «Любимое»" + (song ? ": «" + song.title + "»" : ""));
+          }
+          saveFavs();
+          if (document.getElementById("view-favorites").classList.contains("active")) {
+            renderFavorites();
+          } else {
+            renderCatalog();
+          }
+          return;
+        }
+        const verFavBtn = e.target.closest("[data-fav-ver]");
+        if (verFavBtn) {
+          const key = verFavBtn.dataset.favVer;
+          const label = key.split("||")[1] || "";
+          if (favVersions.has(key)) {
+            favVersions.delete(key);
+            showToast("Вариант «" + label + "» убран из «Любимого»");
+          } else {
+            favVersions.add(key);
+            showToast("Вариант «" + label + "» добавлен в «Любимое»");
+          }
+          saveFavs();
+          if (document.getElementById("view-favorites").classList.contains("active")) {
+            renderFavorites();
+          } else {
+            renderCatalog();
+          }
+        }
+      });
+
+      const clearFavBtn = document.getElementById("clear-favorites-btn");
+      if (clearFavBtn) {
+        clearFavBtn.addEventListener("click", () => {
+          if (totalFavCount() === 0) return;
+          if (!confirm("Очистить весь раздел «Любимое»?")) return;
+          favSongs.clear();
+          favVersions.clear();
+          saveFavs();
+          renderFavorites();
+          showToast("Раздел «Любимое» очищен");
+        });
+      }
+
+      const scrollTopBtn = document.getElementById("scroll-top");
+      window.addEventListener("scroll", () => {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 360);
+      }, { passive: true });
+      scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      route();
+    })();
+  </script></body></html>
